@@ -7,14 +7,13 @@ import org.junit.Test;
 import java.nio.file.Files;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 
 public class StoryJsonTest {
     @Test
     public void sampleStoryContainsCompleteBranchingGraph() throws Exception {
         Story story = sampleStory();
 
-        assertEquals(9, story.getNodes().size());
+        assertEquals(13, story.getNodes().size());
         assertEquals(3, story.getEndingCount());
         assertEquals("faro_inicio", story.getStartNodeId());
     }
@@ -43,6 +42,19 @@ public class StoryJsonTest {
     }
 
     @Test(expected = IllegalArgumentException.class)
+    public void rejectsDecisionWithoutFourOptions() throws Exception {
+        JSONObject root = sampleJson();
+        JSONObject firstNode = root.getJSONArray("nodes").getJSONObject(0);
+        JSONArray originalChoices = firstNode.getJSONArray("choices");
+        JSONArray twoChoices = new JSONArray();
+        twoChoices.put(originalChoices.getJSONObject(0));
+        twoChoices.put(originalChoices.getJSONObject(1));
+        firstNode.put("choices", twoChoices);
+
+        StoryJson.fromJson(root.toString());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
     public void rejectsUnreachableNodes() throws Exception {
         JSONObject root = sampleJson();
         root.getJSONArray("nodes").put(new JSONObject()
@@ -54,12 +66,12 @@ public class StoryJsonTest {
     }
 
     @Test
-    public void sampleHasAtLeastOneBranch() throws Exception {
+    public void sampleHasFourOptionsPerDecision() throws Exception {
         Story story = sampleStory();
-        boolean hasBranch = story.getNodes().stream()
-                .anyMatch(node -> node.getChoices().size() >= 2);
 
-        assertTrue(hasBranch);
+        for (StoryNode node : story.getNodes()) {
+            assertEquals(node.isEnding() ? 0 : 4, node.getChoices().size());
+        }
     }
 
     private static Story sampleStory() throws Exception {

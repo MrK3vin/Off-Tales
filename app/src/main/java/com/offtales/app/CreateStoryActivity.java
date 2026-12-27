@@ -51,7 +51,7 @@ public final class CreateStoryActivity extends Activity {
         content.addView(generateButton);
         status = Ui.status(
                 this,
-                "La generación usa internet. Al descargar, toda la historia queda disponible offline."
+                "La generación usa internet. Al descargar, toda la historia queda disponible sin conexión."
         );
         content.addView(status);
         preview = Ui.card(this);
@@ -105,7 +105,7 @@ public final class CreateStoryActivity extends Activity {
                 story.getNodes().size() + " nodos · " + story.getEndingCount()
                         + " finales · decisiones predefinidas"
         ));
-        preview.addView(Ui.primaryButton(this, "Descargar para offline y jugar", view -> downloadAndPlay()));
+        preview.addView(Ui.primaryButton(this, "Descargar para jugar sin conexión", view -> downloadAndPlay()));
     }
 
     private void showError(Exception error) {
@@ -126,7 +126,7 @@ public final class CreateStoryActivity extends Activity {
         }
         try {
             new StoryRepository(this).saveOffline(generatedStory);
-            Toast.makeText(this, "Historia descargada para offline", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Historia descargada para jugar sin conexión", Toast.LENGTH_SHORT).show();
             startActivity(ReaderActivity.intent(this, generatedStory.getId()));
         } catch (IOException error) {
             status.setText(getString(R.string.status_download_error, error.getMessage()));

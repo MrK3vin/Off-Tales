@@ -109,8 +109,8 @@ public final class StoryJson {
         String id = requiredString(nodeJson, "id");
         String text = requiredString(nodeJson, "text");
         JSONArray choicesJson = nodeJson.getJSONArray("choices");
-        if (choicesJson.length() > 4) {
-            throw new IllegalArgumentException("Cada nodo puede tener como máximo 4 decisiones");
+        if (choicesJson.length() != 0 && choicesJson.length() != 4) {
+            throw new IllegalArgumentException("Cada decisión debe tener exactamente 4 opciones");
         }
 
         List<Choice> choices = new ArrayList<>();

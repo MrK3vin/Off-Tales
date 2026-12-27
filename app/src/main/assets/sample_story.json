@@ -21,6 +21,16 @@
           "id": "buscar_guardiana",
           "label": "Buscar a la guardiana entre las rocas",
           "nextNodeId": "guardiana"
+        },
+        {
+          "id": "leer_diario_arena",
+          "label": "Leer el diario que está en la arena",
+          "nextNodeId": "diario_arena"
+        },
+        {
+          "id": "seguir_luces",
+          "label": "Seguir los destellos que cruzan la niebla",
+          "nextNodeId": "senal"
         }
       ]
     },
@@ -37,6 +47,16 @@
           "id": "forzar_lampara",
           "label": "Forzar la lámpara antes de que escampe",
           "nextNodeId": "incendio"
+        },
+        {
+          "id": "buscar_guardiana_faro",
+          "label": "Buscar a la guardiana desde el faro",
+          "nextNodeId": "guardiana"
+        },
+        {
+          "id": "escuchar_motor",
+          "label": "Escuchar el motor que se acerca",
+          "nextNodeId": "senal"
         }
       ]
     },
@@ -53,6 +73,120 @@
           "id": "preguntar_misterio",
           "label": "Preguntar qué esconde la tormenta",
           "nextNodeId": "mensaje"
+        },
+        {
+          "id": "preguntar_refugio",
+          "label": "Preguntar por el refugio",
+          "nextNodeId": "refugio"
+        },
+        {
+          "id": "seguir_luces_guardiana",
+          "label": "Seguir los destellos con la guardiana",
+          "nextNodeId": "senal"
+        }
+      ]
+    },
+    {
+      "id": "diario_arena",
+      "text": "Las páginas sueltas del diario describen una señal de tres destellos. La última frase está incompleta: si la tormenta no cambia de dirección, el barco no llegará a puerto.",
+      "choices": [
+        {
+          "id": "seguir_instrucciones",
+          "label": "Seguir las instrucciones del diario",
+          "nextNodeId": "reparar_lente"
+        },
+        {
+          "id": "buscar_guardiana_diario",
+          "label": "Buscar a la guardiana con el diario",
+          "nextNodeId": "guardiana"
+        },
+        {
+          "id": "seguir_mapa_diario",
+          "label": "Seguir el mapa que aparece al final",
+          "nextNodeId": "mensaje"
+        },
+        {
+          "id": "ignorar_diario",
+          "label": "Ignorar el diario y seguir la señal",
+          "nextNodeId": "senal"
+        }
+      ]
+    },
+    {
+      "id": "senal",
+      "text": "Tres destellos cruzan la niebla. Parecen provenir de un barco, pero también podrían ser la respuesta de la guardiana.",
+      "choices": [
+        {
+          "id": "responder_senal",
+          "label": "Responder con la luz del faro",
+          "nextNodeId": "reparar_lente"
+        },
+        {
+          "id": "seguir_senal",
+          "label": "Seguir la señal hasta el barco",
+          "nextNodeId": "final_barco"
+        },
+        {
+          "id": "buscar_guardiana_senal",
+          "label": "Buscar a la guardiana entre los destellos",
+          "nextNodeId": "guardiana"
+        },
+        {
+          "id": "examinar_barco",
+          "label": "Acércarte al barco para examinarlo",
+          "nextNodeId": "barco"
+        }
+      ]
+    },
+    {
+      "id": "refugio",
+      "text": "El refugio huele a sal y cera. La guardiana guarda un mapa y te pide que elijas entre ayudar, investigar o esperar.",
+      "choices": [
+        {
+          "id": "preparar_faro_refugio",
+          "label": "Preparar el faro con la guardiana",
+          "nextNodeId": "reparar_lente"
+        },
+        {
+          "id": "preguntar_misterio_refugio",
+          "label": "Investigar el misterio del mapa",
+          "nextNodeId": "mensaje"
+        },
+        {
+          "id": "salvar_diario_refugio",
+          "label": "Recuperar el diario del refugio",
+          "nextNodeId": "diario_arena"
+        },
+        {
+          "id": "esperar_tormenta",
+          "label": "Esperar a que pase la tormenta",
+          "nextNodeId": "final_luz"
+        }
+      ]
+    },
+    {
+      "id": "barco",
+      "text": "A bordo del barco, los tripulantes te señalan desde la cubierta. Una radio crepitante repite una advertencia sobre la corriente.",
+      "choices": [
+        {
+          "id": "guiar_barco_maniobra",
+          "label": "Guiar la maniobra del barco",
+          "nextNodeId": "final_barco"
+        },
+        {
+          "id": "advertir_barco",
+          "label": "Advertir a los tripulantes sobre el faro",
+          "nextNodeId": "reparar_lente"
+        },
+        {
+          "id": "buscar_tripulantes",
+          "label": "Buscar a los tripulantes desaparecidos",
+          "nextNodeId": "final_diario"
+        },
+        {
+          "id": "volver_faro",
+          "label": "Volver al faro con la información",
+          "nextNodeId": "faro_diario"
         }
       ]
     },
@@ -69,6 +203,16 @@
           "id": "guiar_barco",
           "label": "Orientar el haz hacia el barco en peligro",
           "nextNodeId": "final_barco"
+        },
+        {
+          "id": "usar_luz_senal",
+          "label": "Usar la luz para responder a la señal",
+          "nextNodeId": "senal"
+        },
+        {
+          "id": "revisar_diario_lente",
+          "label": "Revisar el diario antes de decidir",
+          "nextNodeId": "diario_arena"
         }
       ]
     },
@@ -85,6 +229,16 @@
           "id": "salvar_diario",
           "label": "Salvar el diario con las últimas páginas",
           "nextNodeId": "final_diario"
+        },
+        {
+          "id": "pedir_ayuda_guardiana",
+          "label": "Pedir ayuda a la guardiana",
+          "nextNodeId": "guardiana"
+        },
+        {
+          "id": "salvar_barco",
+          "label": "Intentar salvar al barco en peligro",
+          "nextNodeId": "final_barco"
         }
       ]
     },
@@ -101,6 +255,16 @@
           "id": "advertir_guardiana",
           "label": "Advertir a la guardiana sobre la corriente",
           "nextNodeId": "reparar_lente"
+        },
+        {
+          "id": "abrir_mensaje",
+          "label": "Abrir el mensaje para leerlo completo",
+          "nextNodeId": "diario_arena"
+        },
+        {
+          "id": "ignorar_mensaje",
+          "label": "Ignorar el mensaje y seguir la señal",
+          "nextNodeId": "senal"
         }
       ]
     },
@@ -116,7 +280,7 @@
     },
     {
       "id": "final_diario",
-      "text": "El diario sobrevive al incendio. Sus páginas revelan que la guardiana fue quien apagó la luz la primera vez, y que ahora te toca decidir si confías en ella.",
+      "text": "El diario sobrevive al incendio. Sus páginas revelan que la guardiana fue quien apagó la luz la primera vez y que ahora te toca decidir si confías en ella.",
       "choices": []
     }
   ]

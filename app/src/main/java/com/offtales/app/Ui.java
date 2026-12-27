@@ -1,7 +1,6 @@
 package com.offtales.app;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.widget.Button;
@@ -67,6 +66,11 @@ public final class Ui {
         input.setPadding(padding, padding, padding, padding);
         input.setMinLines(1);
         input.setMaxLines(3);
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(context.getColor(R.color.surface));
+        background.setCornerRadius(dp(context, 12));
+        background.setStroke(dp(context, 1), context.getColor(R.color.border));
+        input.setBackground(background);
         input.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -77,14 +81,57 @@ public final class Ui {
     public static Button primaryButton(Context context, String text, View.OnClickListener listener) {
         Button button = button(context, text, listener);
         button.setTextColor(context.getColor(R.color.on_primary));
-        button.setBackgroundTintList(ColorStateList.valueOf(context.getColor(R.color.accent)));
+        button.setTypeface(button.getTypeface(), android.graphics.Typeface.BOLD);
+        styleButton(button, context.getColor(R.color.accent), 0);
         return button;
     }
 
     public static Button secondaryButton(Context context, String text, View.OnClickListener listener) {
         Button button = button(context, text, listener);
         button.setTextColor(context.getColor(R.color.primary));
+        styleButton(button, context.getColor(R.color.surface), context.getColor(R.color.border));
         return button;
+    }
+
+    public static LinearLayout chatBubble(Context context, String text, boolean fromUser) {
+        LinearLayout bubble = new LinearLayout(context);
+        bubble.setOrientation(LinearLayout.VERTICAL);
+        int padding = dp(context, 14);
+        bubble.setPadding(padding, padding, padding, padding);
+
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(context.getColor(fromUser ? R.color.primary : R.color.surface));
+        background.setCornerRadius(dp(context, 18));
+        if (!fromUser) {
+            background.setStroke(dp(context, 1), context.getColor(R.color.border));
+        }
+        bubble.setBackground(background);
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        if (fromUser) {
+            params.leftMargin = dp(context, 48);
+        } else {
+            params.rightMargin = dp(context, 48);
+        }
+        params.bottomMargin = dp(context, 10);
+        bubble.setLayoutParams(params);
+
+        int labelColor = context.getColor(fromUser ? R.color.on_primary : R.color.muted);
+        TextView label = textView(context, fromUser ? "Tú" : "Off-Tales", 12, labelColor);
+        label.setTypeface(label.getTypeface(), android.graphics.Typeface.BOLD);
+        bubble.addView(label);
+        TextView body = textView(
+                context,
+                text,
+                16,
+                context.getColor(fromUser ? R.color.on_primary : R.color.text)
+        );
+        body.setLineSpacing(dp(context, 3), 1.0f);
+        bubble.addView(body);
+        return bubble;
     }
 
     public static LinearLayout card(Context context) {
@@ -95,6 +142,7 @@ public final class Ui {
         GradientDrawable background = new GradientDrawable();
         background.setColor(context.getColor(R.color.surface));
         background.setCornerRadius(dp(context, 16));
+        background.setStroke(dp(context, 1), context.getColor(R.color.border));
         card.setBackground(background);
         card.setElevation(dp(context, 2));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
@@ -146,6 +194,24 @@ public final class Ui {
         params.bottomMargin = dp(context, 6);
         button.setLayoutParams(params);
         return button;
+    }
+
+    private static void styleButton(Button button, int color, int strokeColor) {
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(color);
+        background.setCornerRadius(dp(button.getContext(), 12));
+        if (strokeColor != 0) {
+            background.setStroke(dp(button.getContext(), 1), strokeColor);
+        }
+        button.setBackgroundTintList(null);
+        button.setBackground(background);
+        int horizontalPadding = dp(button.getContext(), 14);
+        button.setPadding(
+                horizontalPadding,
+                dp(button.getContext(), 10),
+                horizontalPadding,
+                dp(button.getContext(), 10)
+        );
     }
 
     private static void setMargins(View view, int top, int bottom) {

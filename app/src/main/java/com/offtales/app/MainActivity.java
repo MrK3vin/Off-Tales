@@ -38,7 +38,7 @@ public final class MainActivity extends Activity {
                 "Crear una historia con IA",
                 view -> startActivity(new Intent(this, CreateStoryActivity.class))
         ));
-        content.addView(Ui.sectionTitle(this, "Tus historias offline"));
+        content.addView(Ui.sectionTitle(this, "Tus historias sin conexión"));
         library = Ui.column(this);
         library.setPadding(0, 0, 0, 0);
         content.addView(library);
@@ -68,7 +68,7 @@ public final class MainActivity extends Activity {
                     story.getGenre() + " · " + story.getNodes().size() + " nodos · "
                             + story.getEndingCount() + " finales"
             ));
-            card.addView(Ui.secondaryButton(this, "Jugar offline", view ->
+            card.addView(Ui.secondaryButton(this, "Jugar sin conexión", view ->
                     startActivity(ReaderActivity.intent(this, story.getId()))
             ));
             library.addView(card);

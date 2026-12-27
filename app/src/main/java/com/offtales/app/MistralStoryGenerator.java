@@ -97,7 +97,7 @@ public final class MistralStoryGenerator {
                 + "Devuelve únicamente un objeto JSON, sin markdown ni texto adicional, con las claves schemaVersion, id, title, summary, genre, theme, tone, startNodeId y nodes. "
                 + "schemaVersion debe ser 1. id debe contener solo letras, números, guiones o guiones bajos. nodes debe ser una lista de 10 a 16 objetos con id, text y choices. "
                 + "Cada choice debe tener id, label y nextNodeId. Todos los identificadores deben ser únicos dentro de su ámbito. El nodo startNodeId debe existir. "
-                + "Incluye entre 10 y 16 nodos, al menos 3 nodos finales con choices vacía y decisiones de 2 a 4 opciones en los nodos que no terminan. "
+                + "Incluye entre 10 y 16 nodos, al menos 3 nodos finales con choices vacía y decisiones de exactamente 4 opciones en los nodos que no terminan. "
                 + "Todas las decisiones deben apuntar a nextNodeId existentes y todos los nodos deben ser accesibles desde startNodeId. "
                 + "Crea ramificaciones significativas y varios finales diferentes. Las acciones del jugador son siempre opciones predefinidas, nunca texto libre.";
     }
