@@ -1,6 +1,8 @@
 package com.offtales.app;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -24,6 +26,7 @@ public final class CreateStoryActivity extends Activity {
     private EditText themeInput;
     private EditText toneInput;
     private Button generateButton;
+    private Button copyErrorButton;
     private TextView status;
     private LinearLayout preview;
     private Story generatedStory;
@@ -58,6 +61,9 @@ public final class CreateStoryActivity extends Activity {
                 "La generación usa internet. Al descargar, toda la historia queda disponible sin conexión."
         );
         content.addView(status);
+        copyErrorButton = Ui.secondaryButton(this, "Copiar error", view -> copyError());
+        copyErrorButton.setVisibility(View.GONE);
+        content.addView(copyErrorButton);
         preview = Ui.card(this);
         preview.setVisibility(View.GONE);
         content.addView(preview);
@@ -79,11 +85,13 @@ public final class CreateStoryActivity extends Activity {
     }
 
     private void generate() {
+        copyErrorButton.setVisibility(View.GONE);
         String genre = text(genreInput);
         String theme = text(themeInput);
         String tone = text(toneInput);
         if (genre.isEmpty() || theme.isEmpty() || tone.isEmpty()) {
             status.setText(getString(R.string.status_complete_fields));
+            copyErrorButton.setVisibility(View.VISIBLE);
             return;
         }
 
@@ -106,6 +114,7 @@ public final class CreateStoryActivity extends Activity {
         }
         generatedStory = story;
         generateButton.setEnabled(true);
+        copyErrorButton.setVisibility(View.GONE);
         status.setText(getString(R.string.status_ready));
         preview.removeAllViews();
         preview.setVisibility(View.VISIBLE);
@@ -129,6 +138,19 @@ public final class CreateStoryActivity extends Activity {
                 R.string.status_generation_error,
                 message == null ? getString(R.string.retry) : message
         ));
+        copyErrorButton.setVisibility(View.VISIBLE);
+    }
+
+    private void copyError() {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (clipboard == null) {
+            return;
+        }
+        clipboard.setPrimaryClip(ClipData.newPlainText(
+                "Error de Off-Tales",
+                status.getText().toString()
+        ));
+        Toast.makeText(this, "Error copiado", Toast.LENGTH_SHORT).show();
     }
 
     private void downloadAndPlay() {
@@ -141,6 +163,7 @@ public final class CreateStoryActivity extends Activity {
             startActivity(ReaderActivity.intent(this, generatedStory.getId()));
         } catch (IOException error) {
             status.setText(getString(R.string.status_download_error, error.getMessage()));
+            copyErrorButton.setVisibility(View.VISIBLE);
         }
     }
 

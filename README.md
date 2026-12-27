@@ -65,7 +65,7 @@ El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk` y
 - Repositorio local, carga y actualización de historias.
 - Biblioteca: búsqueda y orden.
 - Chat: opciones, historial, persistencia, tamaño de texto y navegación.
-- Formulario de generación y fallback entre proveedores.
+- Formulario de generación, fallback entre proveedores y botón para copiar el error completo al portapapeles.
 - Selección de modelos gratuitos y disponibles, headers anónimos, respuestas en markdown, errores HTTP 429 y respuestas simuladas en un servidor local.
 
 Las pruebas de actividades usan Robolectric solo en el conjunto de tests. La integración de IA no necesita una clave real durante las pruebas.
