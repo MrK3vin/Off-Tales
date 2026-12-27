@@ -42,8 +42,8 @@ public class StoryJsonTest {
         StoryJson.fromJson(root.toString());
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void rejectsDecisionWithoutFourOptions() throws Exception {
+    @Test
+    public void acceptsDecisionWithTwoOptions() throws Exception {
         JSONObject root = sampleJson();
         JSONObject firstNode = root.getJSONArray("nodes").getJSONObject(0);
         JSONArray originalChoices = firstNode.getJSONArray("choices");
@@ -52,7 +52,9 @@ public class StoryJsonTest {
         twoChoices.put(originalChoices.getJSONObject(1));
         firstNode.put("choices", twoChoices);
 
-        StoryJson.fromJson(root.toString());
+        Story story = StoryJson.fromJson(root.toString());
+
+        assertEquals(2, story.getNode(story.getStartNodeId()).getChoices().size());
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -67,11 +69,15 @@ public class StoryJsonTest {
     }
 
     @Test
-    public void sampleHasFourOptionsPerDecision() throws Exception {
+    public void sampleHasValidDecisionCounts() throws Exception {
         Story story = sampleStory();
 
         for (StoryNode node : story.getNodes()) {
-            assertEquals(node.isEnding() ? 0 : 4, node.getChoices().size());
+            if (node.isEnding()) {
+                assertEquals(0, node.getChoices().size());
+            } else {
+                assertTrue(node.getChoices().size() >= 1 && node.getChoices().size() <= 4);
+            }
         }
     }
 
@@ -88,7 +94,11 @@ public class StoryJsonTest {
 
             assertTrue(asset, story.getEndingCount() >= 2);
             for (StoryNode node : story.getNodes()) {
-                assertEquals(asset, node.isEnding() ? 0 : 4, node.getChoices().size());
+                if (node.isEnding()) {
+                    assertEquals(asset, 0, node.getChoices().size());
+                } else {
+                    assertTrue(asset, node.getChoices().size() >= 1 && node.getChoices().size() <= 4);
+                }
             }
         }
     }

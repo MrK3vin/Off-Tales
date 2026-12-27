@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "id": "story-el-bosque-sin-nombre",
+  "title": "El bosque sin nombre",
+  "summary": "Un mapa prohibido te conduce a un bosque donde cada camino tiene un precio.",
+  "genre": "Fantasía oscura",
+  "theme": "El bosque prohibido de una aldea",
+  "tone": "Misterioso y peligroso",
+  "startNodeId": "bosque_inicio",
+  "nodes": [
+    {
+      "id": "bosque_inicio",
+      "text": "Tu hermana desapareció hace un año en el bosque que nadie de la aldea nombra. Lo prohíbe el concejo, lo prohíbe la costumbre, y los que entran no vuelven o vuelven distintos.\n\nHoy, un mercader moribundo te ha detenido en el camino y te ha puesto en las manos un mapa dibujado a plumín: el bosque entero, tres caminos y una marca al pie del árbol más viejo, con una leyenda: \"La puerta bajo la raíz.\"\n\n\"Tu hermana está al otro lado\", ha dicho. \"Pero el bosque no regala el paso. Elige bien, porque cada camino cobra.\"\n\nDecisión 1: ¿Qué camino tomas?",
+      "choices": [
+        {
+          "id": "bosque_inicio_A",
+          "label": "El camino del río.",
+          "nextNodeId": "bosque_rama_3_a"
+        },
+        {
+          "id": "bosque_inicio_B",
+          "label": "El sendero de las piedras.",
+          "nextNodeId": "bosque_rama_3_b"
+        },
+        {
+          "id": "bosque_inicio_C",
+          "label": "Ninguno: ir directo a la puerta bajo la raíz.",
+          "nextNodeId": "bosque_rama_3_c"
+        }
+      ]
+    },
+    {
+      "id": "bosque_rama_3_a",
+      "text": "El río del bosque corre negro y quieto, sin una sola onda, y en su orilla espera una barca sin remero visible, solo una capa encapuchada cuya capucha no contiene nada. La tarifa está escrita en la madera del casco: \"Un recuerdo.\"\n\nDecisión 2: ¿Cómo cruzas?",
+      "choices": [
+        {
+          "id": "bosque_rama_3_a_a",
+          "label": "Pagar con tu recuerdo más querido.",
+          "nextNodeId": "bosque_rama_3_a_1"
+        },
+        {
+          "id": "bosque_rama_3_a_b",
+          "label": "Nadar.",
+          "nextNodeId": "bosque_rama_3_a_2"
+        }
+      ]
+    },
+    {
+      "id": "bosque_rama_3_a_1",
+      "text": "Entregas el recuerdo del día en que tu hermana y tú visteis el mar por primera vez. La capa lo recibe sin manos, lo deja caer sobre el agua y el recuerdo se hunde sin mancharla. El río se abre en dos paredes de agua negra y la barca cruza.\n\nAl otro lado, el barquero habla por primera vez, con una voz de humedad y piedra: \"Tu hermana cruzó hace un año. Pagó con su nombre.\"\n\nDecisión 3: ¿Cómo la traes de vuelta?",
+      "choices": [
+        {
+          "id": "bosque_rama_3_a_1_i",
+          "label": "Darle tu nombre al río, a cambio del suyo.",
+          "nextNodeId": "bosque_final_1"
+        },
+        {
+          "id": "bosque_rama_3_a_1_ii",
+          "label": "Buscar otra forma, sin pagar más al río.",
+          "nextNodeId": "bosque_final_2"
+        }
+      ]
+    },
+    {
+      "id": "bosque_rama_3_a_2",
+      "text": "Te quitas las botas y te lanzas. El agua es más fría de lo que permite el verano, y el río te devuelve siempre a la orilla de partida, empapado y casi sin aliento. Cada intento te cuesta un día del calendario: pierdes tres en una tarde.\n\nDecisión 3: ¿Vuelves a intentarlo o cambias de camino?",
+      "choices": [
+        {
+          "id": "bosque_rama_3_a_2_i",
+          "label": "Reintentar el río.",
+          "nextNodeId": "bosque_final_3"
+        },
+        {
+          "id": "bosque_rama_3_a_2_ii",
+          "label": "Tomar el sendero de las piedras.",
+          "nextNodeId": "bosque_final_4"
+        }
+      ]
+    },
+    {
+      "id": "bosque_rama_3_b",
+      "text": "El sendero de piedras trepa por la ladera y, a la tercera curva, entiendes qué son esas piedras: lápidas pequeñas, del tamaño de un puño, con nombres borrados por el musgo. Hay miles. El sendero entero es un cementerio de nombres.\n\nDecisión 2: ¿Qué haces con las lápidas?",
+      "choices": [
+        {
+          "id": "bosque_rama_3_b_a",
+          "label": "Leer los nombres en voz alta.",
+          "nextNodeId": "bosque_rama_3_b_1"
+        },
+        {
+          "id": "bosque_rama_3_b_b",
+          "label": "Seguir sin tocar nada.",
+          "nextNodeId": "bosque_rama_3_b_2"
+        }
+      ]
+    },
+    {
+      "id": "bosque_rama_3_b_1",
+      "text": "Limpias el musgo de la primera piedra y pronuncias el nombre. Del suelo se alza una sombra menuda que te acompaña en silencio. Lees la segunda, la tercera. Cada nombre pronunciado suma una sombra a tu paso. Al final del sendero son veinte sombras, y la última lápida del sendero tiene el nombre de tu hermana, fresco, sin musgo.\n\nDecisión 3: La voz de tu hermana te llama desde el bosque. ¿Respondes?",
+      "choices": [
+        {
+          "id": "bosque_rama_3_b_1_i",
+          "label": "Responder, pronunciar tu nombre.",
+          "nextNodeId": "bosque_final_5"
+        },
+        {
+          "id": "bosque_rama_3_b_1_ii",
+          "label": "Callar.",
+          "nextNodeId": "bosque_final_6"
+        }
+      ]
+    },
+    {
+      "id": "bosque_rama_3_b_2",
+      "text": "No limpias ningún musgo, no pronuncias ningún nombre. Las sombras duermen y el sendero te deja en el corazón del bosque, ante el árbol más viejo: un tronco ancho como una torre, con una puerta pequeña en su raíz, entreabierta, respirando un aire tibio.\n\nDecisión 3: ¿Golpeas o esperas?",
+      "choices": [
+        {
+          "id": "bosque_rama_3_b_2_i",
+          "label": "Golpear tres veces.",
+          "nextNodeId": "bosque_final_7"
+        },
+        {
+          "id": "bosque_rama_3_b_2_ii",
+          "label": "Esperar a que se abra sola al anochecer.",
+          "nextNodeId": "bosque_final_8"
+        }
+      ]
+    },
+    {
+      "id": "bosque_rama_3_c",
+      "text": "Dejas los caminos y cruzas el bosque campo a través, con el mapa en la mano, hasta el árbol más viejo. La puerta bajo la raíz ya está entreabierta, y del interior sale un calor de verano que no corresponde a la estación.\n\nDecisión 2: ¿Entras o buscas otra entrada?",
+      "choices": [
+        {
+          "id": "bosque_rama_3_c_a",
+          "label": "Entrar de inmediato.",
+          "nextNodeId": "bosque_rama_3_c_1"
+        },
+        {
+          "id": "bosque_rama_3_c_b",
+          "label": "Rodear el árbol para buscar otra entrada.",
+          "nextNodeId": "bosque_rama_3_c_2"
+        }
+      ]
+    },
+    {
+      "id": "bosque_rama_3_c_1",
+      "text": "Cruzas el umbral y la encuentras al momento: sentada bajo el árbol invertido, idéntica al día en que partió, sin haber envejecido una sola semana. Levanta la vista y hace un gesto rápido con la mano, antes de sonreír: \"No me mires a los ojos todavía. Todavía no.\"\n\nDecisión 3: ¿Obedeces?",
+      "choices": [
+        {
+          "id": "bosque_rama_3_c_1_i",
+          "label": "Obedecer.",
+          "nextNodeId": "bosque_final_9"
+        },
+        {
+          "id": "bosque_rama_3_c_1_ii",
+          "label": "Mirar.",
+          "nextNodeId": "bosque_final_10"
+        }
+      ]
+    },
+    {
+      "id": "bosque_rama_3_c_2",
+      "text": "Rodeas el tronco con la mano apoyada en la corteza, buscando otra entrada, y tus dedos encuentran surcos que no son del viento: inscripciones antiguas, talladas letra a letra. \"La puerta cobra lo que nadie ofrece: un invierno entero.\" Y más abajo, con otra caligrafía: \"No la fuerces. El bosque devuelve los hachazos.\"\n\nDecisión 3: ¿Qué haces?",
+      "choices": [
+        {
+          "id": "bosque_rama_3_c_2_i",
+          "label": "Ofrecerle tu invierno.",
+          "nextNodeId": "bosque_final_11"
+        },
+        {
+          "id": "bosque_rama_3_c_2_ii",
+          "label": "Forzar la puerta con el hacha.",
+          "nextNodeId": "bosque_final_12"
+        }
+      ]
+    },
+    {
+      "id": "bosque_final_1",
+      "text": "Final 1: El nombre prestado.\n\nDices tu nombre en voz alta sobre el agua negra. El río lo recoge como recoge todo. En el mismo instante sabes, sin saber cómo, que alguien al otro lado del bosque acaba de recordar el suyo. De entre los árboles sale corriendo tu hermana, viva, llamándote con gritos que no entiendes: es el precio, tú has olvidado tu propio nombre. Ella te abraza y os vais juntos. En la aldea te llaman de otra manera, un nombre nuevo que el concejo te asigna, y aprendes a responder a él. Sonríes igual.",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_2",
+      "text": "Final 2: La cueva de los nombres.\n\nRehúsas pagar otra vez y sigues el río hacia su nacimiento, una jornada entera, hasta una cueva de donde brota el agua. La cueva susurra nombres: cientos, miles, todos los que el río ha cobrado. Entre ellos oyes el de tu hermana. Lo pronuncias tres veces, como pide la costumbre de los ríos, y ella sale de la cueva, pálida pero entera, un año sin envejecer. El precio, esta vez, lo fija la cueva: quien nombra, olvida el sonido del mar. En tu memoria ya no hay olas. La llevas del brazo a casa.",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_3",
+      "text": "Final 3: Nadie había nadado.\n\nAl cuarto intento llegas, exhausto, a la otra orilla. La capa del barquero inclina lo que hace de cabeza: \"Nadie había nadado. Es un favor que te debo.\" Le preguntas por tu hermana. La capa levanta un brazo invisible hacia el árbol más viejo, en el corazón del bosque: \"Está del otro lado de la puerta. Pero ella ya eligió no salir.\" Subes la colina, encuentras la puerta entreabierta entre las raíces, la miras largo rato y no entras. No todos los que se pierden quieren ser encontrados. Regresas con esa certeza, que pesa más que ella misma.",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_4",
+      "text": "Final 4: La mesa puesta.\n\nCruzas el bosque por el sendero de las lápidas, sin leerlas. Una de ellas lleva el nombre de tu hermana, con la tierra fresca, como enterrada ayer. Desentierras la piedra y debajo no hay huesos: hay una escalera que baja y baja hasta la puerta bajo la raíz, que esta vez está abierta de par en par. Dentro hay luz de mediodía y una mesa puesta para dos. Tu hermana, sentada, levanta la vista: \"Me dijeron que tardarías cuatro días. Llegaste en tres. Siéntate.\"",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_5",
+      "text": "Final 5: Las veinte sombras.\n\nRespondes. La encuentras entre los árboles: ha estado cuidando el bosque con su nombre desde que se lo dio, y solo puede volver si alguien repite el suyo tres veces ante la puerta. Lo haces. Ella cruza el umbral y recupera lo que pagó. Las veinte sombras, agradecidas, se disuelven una a una, y cuando os alejáis del bosque de la mano, el sendero vuelve a ser un sendero de piedras simples, y las lápidas se cubren de musgo para siempre.",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_6",
+      "text": "Final 6: La esperanza en el umbral.\n\nCallas. Sabes lo que el bosque haría: si ella vuelve por tu nombre, otra sombra tendrá que ocupar su sitio, y la única disponible eres tú. Sigues hasta la puerta bajo la raíz y dejas el mapa del mercader sobre el umbral, doblado con el nombre de ella hacia arriba, para que sepa que alguien vino a buscarla. Te marchas sin mirar atrás. Al año siguiente, en ese claro, crecen flores que nadie en la aldea había visto nunca, y tu madre las riega todas las semanas.",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_7",
+      "text": "Final 7: La verdad dicha.\n\nGolpeas tres veces. La puerta pregunta con una voz de madera vieja: \"¿Qué traes?\" Y tú contestas la verdad: un mapa prestado y una esperanza prestada. \"Pasa\", dice la puerta. Dentro no hay oscuridad sino tu casa de la infancia a media luz, con el olor a pan de los domingos, y en la cocina está tu hermana, que no ha envejecido ni un día, sirviendo dos tazas. \"Llegas tarde\", dice, \"pero llegas.\"",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_8",
+      "text": "Final 8: El bosque al revés.\n\nEsperas. Al anochecer la puerta se abre sola, sin tocarla, porque a esa hora deja pasar a quien no ha pedido nada. Dentro, el bosque está al revés: las raíces arriba, formando un suelo de madera oscura, y las copas debajo de tus pies, verdes y quietas. Caminas cabeza abajo entre ellas hasta encontrar una copa que tiembla cuando te acercas: es tu hermana, convertida en árbol joven. Le cuentas el año entero, aunque no pueda contestar. Regresas al alba con una piña de sus flores en el bolsillo, y la plantas frente a tu casa.",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_9",
+      "text": "Final 9: Un año justo.\n\nObedeces. La tomas de la mano y la guías fuera con los ojos cerrados, ella detrás de ti, contando los pasos en voz alta los dos. En el umbral ella respira hondo, como quien sale del agua, y envejece exactamente un año: el año que faltaba. En la aldea nadie la reconoce al principio, y el concejo tarda una semana en creeros. Vosotros sí. Todos los días, al despertar, os miráis a los ojos, porque ya se puede.",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_10",
+      "text": "Final 10: Los ojos son puertas.\n\nLa miras. Sus ojos son dos puertas pequeñas y, al mirarlas, entiendes de golpe lo que el bosque no dijo: ella es ahora la puerta, el precio que el bosque cobra a quien entra sin dar nada. Puedes quedarte en el verano eterno con ella o salir y dejarla ser el umbral para siempre. Eliges salir. De vez en cuando, los niños de la aldea juran que la puerta bajo la raíz del árbol viejo susurra tu nombre cuando pasa el viento.",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_11",
+      "text": "Final 11: Sin frío.\n\nDejas el hacha en el suelo, te arrodillas ante la raíz y ofreces tu invierno: el frío que llevas dentro desde la desaparición, el duelo, la memoria de todos tus inviernos. El bosque lo acepta con un crujido de madera. La puerta se abre de par en par. Encuentras a tu hermana y la sacas, y vivís, pero ni tú ni ella volveréis a sentir el frío: la nieve os cae encima como una lluvia tonta, y cada diciembre os quedáis despiertos, juntos ante la ventana, esperando un frío que ya no llega.",
+      "choices": []
+    },
+    {
+      "id": "bosque_final_12",
+      "text": "Final 12: El hachazo devuelto.\n\nLevantas el hacha y golpeas. El primer hachazo rebota sin dejar marca. El segundo lo traga la madera. Entonces el bosque entero se da la vuelta, raíces al cielo, y la puerta se abre de par en par, no por hospitalidad sino para castigarte: dentro solo hay tu propia casa, con tu hermana esperando en la mesa, y el bosque os deja salir a los dos. Pero se lleva el hacha, el mapa del mercader y todos los inviernos venideros del valle. Ese año no nieva. Al siguiente, tampoco.",
+      "choices": []
+    }
+  ]
+}

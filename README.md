@@ -16,9 +16,9 @@ El prototipo incluye:
 - Biblioteca local con historias descargadas para jugar sin conexión.
 - Creación de historias a partir de género, tema y tono mediante la API de Mistral.
 - Validación del grafo completo: nodos accesibles, decisiones válidas y al menos un final.
-- Lector sin conexión tipo chat con historial visible, cuatro opciones por decisión, progreso guardado y controles de tamaño de texto.
+- Lector sin conexión tipo chat con historial visible, decisiones de 1 a 4 opciones, progreso guardado y controles de tamaño de texto.
 - Biblioteca con búsqueda por título, género o tema y orden alfabético.
-- Tres historias de ejemplo incluidas para probar el modo sin conexión sin necesidad de configurar una clave de IA.
+- Seis historias incluidas para probar el modo sin conexión sin necesidad de configurar una clave de IA: **El faro de las mareas**, **La estación de los relojes**, **El jardín de cristal**, **La señal**, **El último tren** y **El bosque sin nombre**.
 
 ## Compilar y probar
 
@@ -31,7 +31,7 @@ sdk.dir=/ruta/a/tu/Android/Sdk
 MISTRAL_API_KEY=tu_clave_de_mistral
 ```
 
-La clave es opcional para compilar y para usar la historia de ejemplo. Para generar historias con IA, configúrala antes de compilar.
+La clave es opcional para compilar y para usar las historias incluidas. Para generar historias con IA, configúrala antes de compilar.
 
 ```bash
 ./gradlew testDebugUnitTest assembleDebug
@@ -41,10 +41,10 @@ El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk` y
 
 ## Uso
 
-1. Abre Off-Tales. Las historias **El faro de las mareas**, **La estación de los relojes** y **El jardín de cristal** se descargan automáticamente como ejemplos sin conexión.
+1. Abre Off-Tales. Se descargan automáticamente las historias **El faro de las mareas**, **La estación de los relojes**, **El jardín de cristal**, **La señal**, **El último tren** y **El bosque sin nombre**.
 2. Pulsa **Crear una historia con IA** y completa género, tema y tono.
 3. Genera la historia y pulsa **Descargar para jugar sin conexión**.
-4. En el chat, elige una de las cuatro opciones. Los mensajes anteriores permanecen visibles, el progreso se guarda en el dispositivo y no hay un botón para retroceder en la decisión.
+4. En el chat, elige una opción. Los mensajes anteriores permanecen visibles, el progreso se guarda en el dispositivo y no hay un botón para retroceder en la decisión.
 5. Usa los controles **A− / A+** para ajustar la lectura y la búsqueda de la biblioteca para encontrar historias rápidamente.
 
 Los botones **Volver a la biblioteca** permiten salir de la generación o del chat sin deshacer la decisión ni borrar el progreso.
@@ -53,7 +53,7 @@ La generación necesita internet y una clave válida. La descarga guarda el JSON
 
 ## Formato de historia
 
-Las historias usan `schemaVersion: 1`, un `startNodeId` y una lista de `nodes`. Cada nodo contiene `id`, `text` y `choices`; cada decisión contiene `id`, `label` y `nextNodeId`. Los nodos no finales deben tener exactamente cuatro opciones y los nodos finales no tienen opciones. El validador rechaza nodos inaccesibles, referencias inexistentes y grafos sin ramificaciones.
+Las historias usan `schemaVersion: 1`, un `startNodeId` y una lista de `nodes`. Cada nodo contiene `id`, `text` y `choices`; cada decisión contiene `id`, `label` y `nextNodeId`. Los nodos no finales pueden tener entre 1 y 4 opciones y los nodos finales no tienen opciones. Debe existir al menos una decisión con varias opciones. El validador rechaza nodos inaccesibles, referencias inexistentes y grafos sin ramificaciones.
 
 ## Investigación de experiencia de usuario
 

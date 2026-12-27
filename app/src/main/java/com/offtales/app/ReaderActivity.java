@@ -95,8 +95,16 @@ public final class ReaderActivity extends Activity {
                 this,
                 "Descarga la historia desde la pantalla de creación antes de abrir el chat sin conexión."
         ));
-        content.addView(Ui.primaryButton(this, "Volver a la biblioteca", view -> finish()));
+        content.addView(Ui.primaryButton(this, "Volver a la biblioteca", view -> goToLibrary()));
         setContentView(Ui.scroll(this, content));
+    }
+
+    private void goToLibrary() {
+        saveSession();
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+        finish();
     }
 
     private void buildChatLayout() {
@@ -106,7 +114,7 @@ public final class ReaderActivity extends Activity {
 
         LinearLayout header = Ui.column(this);
         header.setBackgroundColor(getColor(R.color.surface));
-        header.addView(Ui.backButton(this, view -> finish()));
+        header.addView(Ui.backButton(this, view -> goToLibrary()));
         header.addView(Ui.title(this, story.getTitle()));
         header.addView(Ui.status(this, "Conversación sin conexión · el historial se conserva"));
         header.addView(Ui.textSizeControls(

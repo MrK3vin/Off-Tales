@@ -1,6 +1,7 @@
 package com.offtales.app;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -31,7 +32,7 @@ public final class CreateStoryActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         LinearLayout content = Ui.column(this);
-        content.addView(Ui.backButton(this, view -> finish()));
+        content.addView(Ui.backButton(this, view -> goToLibrary()));
         content.addView(Ui.title(this, "Nueva historia"));
         content.addView(Ui.subtitle(
                 this,
@@ -60,6 +61,13 @@ public final class CreateStoryActivity extends Activity {
         preview.setVisibility(View.GONE);
         content.addView(preview);
         setContentView(Ui.scroll(this, content));
+    }
+
+    private void goToLibrary() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+        finish();
     }
 
     @Override

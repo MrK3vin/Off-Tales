@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "id": "story-la-senal",
+  "title": "La señal",
+  "summary": "Una transmisión con tu propia voz despierta un misterio en una estación remota de Islandia.",
+  "genre": "Terror psicológico",
+  "theme": "Una estación de radio aislada durante una tormenta de nieve",
+  "tone": "Suspense y misterio",
+  "startNodeId": "senal_inicio",
+  "nodes": [
+    {
+      "id": "senal_inicio",
+      "text": "Año 1997. Trabajas como operador de radio en una estación meteorológica remota en la costa de Islandia. Llevas tres meses solo, con un viejo receptor y una rutina de enviar reportes cada seis horas.\n\nEsta noche, mientras afinas la frecuencia de emergencia, escuchas algo que te heló la sangre: tu propia voz, transmitiendo un mensaje que tú nunca has dicho.\n\n\"Si escuchas esto, no abras la puerta. Están usando mi voz para llegar a ti. Cuenta las horas. Cuenta todo.\"\n\nLa transmisión se corta. Afuera empieza a nevar, y justo entonces llaman a la puerta: tres golpes lentos y pausados.\n\nMiras el reloj: son las 3:14 de la madrugada. Nadie debería estar a cuarenta kilómetros de la estación.\n\nDecisión 1: ¿Qué haces cuando llaman a la puerta?",
+      "choices": [
+        {
+          "id": "senal_inicio_A",
+          "label": "Abrir la puerta.",
+          "nextNodeId": "senal_rama_1_a"
+        },
+        {
+          "id": "senal_inicio_B",
+          "label": "Responder por el intercomunicador, sin abrir.",
+          "nextNodeId": "senal_rama_1_b"
+        },
+        {
+          "id": "senal_inicio_C",
+          "label": "Esconderte en silencio.",
+          "nextNodeId": "senal_rama_1_c"
+        }
+      ]
+    },
+    {
+      "id": "senal_rama_1_a",
+      "text": "En el umbral, recortado contra la nieve, está Henrik. Tu colega. El que desapareció hace un mes, arrastrado por la tormenta cuando iba a por provisiones. Tiene la piel gris y una sonrisa lenta, como si la estuviera recordando en vez de sentirla.\n\n\"Hace frío, ¿no?\", dice.\n\nDecisión 2: ¿Lo dejas pasar?",
+      "choices": [
+        {
+          "id": "senal_rama_1_a_a",
+          "label": "Dejas que entre.",
+          "nextNodeId": "senal_rama_2_a"
+        },
+        {
+          "id": "senal_rama_1_a_b",
+          "label": "Lo mantienes fuera y lo interrogas por la rendija.",
+          "nextNodeId": "senal_rama_2_b"
+        }
+      ]
+    },
+    {
+      "id": "senal_rama_2_a",
+      "text": "Henrik se sienta junto al receptor, calentándose las manos en una taza que no ha pedido. Te lo cuenta todo con voz de quien ya no tiene prisa: la señal es un bucle. El transmisor viejo de la colina la repite desde hace semanas, alimentado por nada, y esa repetición empezó a buscar una voz. La suya la encontró primero.\n\n\"Yo no llegué nunca a la costa\", dice. \"La colina me retuvo. Ayúdame a apagarlo.\"\n\nDecisión 3: ¿Cuándo subes al transmisor?",
+      "choices": [
+        {
+          "id": "senal_rama_2_a_i",
+          "label": "Esta misma noche.",
+          "nextNodeId": "senal_final_1"
+        },
+        {
+          "id": "senal_rama_2_a_ii",
+          "label": "Al amanecer, con luz.",
+          "nextNodeId": "senal_final_2"
+        }
+      ]
+    },
+    {
+      "id": "senal_rama_2_b",
+      "text": "Abres solo la trampilla de acero, un dedo de separación con la noche, y preguntas la única cosa que un impostor no podría saber: cómo murió Steinar, el operador que te precedió, el único que estuvo aquí antes que tú.\n\nLa figura lo sabe. Lo cuenta todo, con detalle, con tu propia voz. Pero luego añade tu nombre, y usa el equivocado: te llama como te llamaba tu madre cuando eras niño, el apodo que nadie en Islandia conoce.\n\nLa sonrisa de Henrik se queda quieta, esperando.\n\nDecisión 3: ¿Qué haces ahora?",
+      "choices": [
+        {
+          "id": "senal_rama_2_b_i",
+          "label": "Cerras la trampilla y apagar todas las luces.",
+          "nextNodeId": "senal_final_3"
+        },
+        {
+          "id": "senal_rama_2_b_ii",
+          "label": "Mantener la conversación para ganar tiempo hasta el amanecer.",
+          "nextNodeId": "senal_final_4"
+        }
+      ]
+    },
+    {
+      "id": "senal_rama_1_b",
+      "text": "Pulsas el botón y hablas con cuidado: \"¿Quién es?\"\n\nDel otro lado responde tu propia voz, idéntica, con tu mismo cansancio: \"Soy yo. Soy tú, dentro del mensaje. Déjame entrar. Llevo toda la noche afuera.\"\n\nLos golpes se reanudan, ahora con tu mismo ritmo, tu misma mano.\n\nDecisión 2: ¿Qué haces con el equipo?",
+      "choices": [
+        {
+          "id": "senal_rama_1_b_a",
+          "label": "Apagar todo el equipo para siempre.",
+          "nextNodeId": "senal_final_5"
+        },
+        {
+          "id": "senal_rama_1_b_b",
+          "label": "Grabar la transmisión y enviarla a Reikiavik.",
+          "nextNodeId": "senal_rama_2_c"
+        }
+      ]
+    },
+    {
+      "id": "senal_rama_2_c",
+      "text": "Grabas el mensaje completo y lo reenvías a la central de Reikiavik con prioridad máxima. La respuesta tarda once minutos, una eternidad en frecuencia de emergencia: \"Recibido. Identifíquese con código personal en claro.\"\n\nDecisión 3: ¿Qué código envías?",
+      "choices": [
+        {
+          "id": "senal_rama_2_c_i",
+          "label": "Tu código real.",
+          "nextNodeId": "senal_final_6"
+        },
+        {
+          "id": "senal_rama_2_c_ii",
+          "label": "Un código falso, para que nadie rastree la estación.",
+          "nextNodeId": "senal_final_7"
+        }
+      ]
+    },
+    {
+      "id": "senal_rama_1_c",
+      "text": "Te metes en el armario de los archivos, entre carpetas de reportes viejos, con el corazón golpeándote las costillas. Los golpes cesan al minuto, como si la puerta hubiera entendido que nadie viene. Entonces comienza otro sonido: un rasguño largo y pacientemente lento en la ventana del salón.\n\nDecisión 2: ¿Miras por la rendija del armario?",
+      "choices": [
+        {
+          "id": "senal_rama_1_c_a",
+          "label": "Miras.",
+          "nextNodeId": "senal_rama_2_d"
+        },
+        {
+          "id": "senal_rama_1_c_b",
+          "label": "No miras.",
+          "nextNodeId": "senal_rama_2_e"
+        }
+      ]
+    },
+    {
+      "id": "senal_rama_2_d",
+      "text": "En el cristal empañado hay un rostro pegado al otro lado. Es tu rostro. Tus facciones exactas, tus ojeras de estos tres meses, tu cicatriz de la ceja. Sigue ahí mientras la nieve, afuera, cae hacia arriba.\n\nDecisión 3: ¿Qué haces con el transmisor?",
+      "choices": [
+        {
+          "id": "senal_rama_2_d_i",
+          "label": "Transmitir la advertencia grabada en todas las frecuencias.",
+          "nextNodeId": "senal_final_8"
+        },
+        {
+          "id": "senal_rama_2_d_ii",
+          "label": "Apagar el transmisor y esperar a que se vaya.",
+          "nextNodeId": "senal_final_9"
+        }
+      ]
+    },
+    {
+      "id": "senal_rama_2_e",
+      "text": "Decides no darle ningún gesto a lo que llama, ningún sonido, ningún aliento. El rasguño en la ventana dura diez minutos y luego cessa. Se oye un clic: la puerta cede. Pasos lentos por la estación, pausados, examinándolo todo.\n\nDecisión 3: ¿Dónde esperas el amanecer?",
+      "choices": [
+        {
+          "id": "senal_rama_2_e_i",
+          "label": "Quedarte en el armario.",
+          "nextNodeId": "senal_final_10"
+        },
+        {
+          "id": "senal_rama_2_e_ii",
+          "label": "Cruzar al almacén por la ventana trasera.",
+          "nextNodeId": "senal_final_11"
+        }
+      ]
+    },
+    {
+      "id": "senal_final_1",
+      "text": "Final 1: La portadora.\n\nSubes al transmisor en plena ventisca. El equipo está encendido aunque no hay cable que lo alimente. Al desconectar el último borne, tu propia voz llena el aire una última vez, muy baja: \"Gracias.\" Henrik se desvanece en el umbral de la estación. Semanas después, en el informe oficial, lees que Henrik murió el mes pasado. Pero cada noche, a las 3:14, el medidor de la estación marca una portadora que ya no existe.",
+      "choices": []
+    },
+    {
+      "id": "senal_final_2",
+      "text": "Final 2: El bucle.\n\nDecides esperar al amanecer, por prudencia. Al alba, Henrik ya no está: solo una silla caliente y una taza medio vacía. Subes a la colina y desconectas el transmisor, y todo parece en orden hasta que vuelves a la estación y encuentras el receptor encendido, reproduciendo un mensaje con tu voz: \"Si escuchas esto, no esperes al amanecer.\" Miras el reloj: 3:14. Afuera, alguien llama a la puerta. Tres golpes, lentos y pausados.",
+      "choices": []
+    },
+    {
+      "id": "senal_final_3",
+      "text": "Final 3: La huella desde dentro.\n\nApagas las luces y esperas en la oscuridad. La figura golpea, imita tu tos, tu manera de arrastrar la silla, incluso la estática de tu receptor. A las 6:02 los sonidos cesan de golpe. No abres hasta que el sol sube del todo. Afuera solo hay nieve virgen y una sola huella de bota que empieza en el centro del patio y no conduce a ninguna parte: la tuya, hecha desde dentro hacia la puerta.",
+      "choices": []
+    },
+    {
+      "id": "senal_final_4",
+      "text": "Final 4: La despedida.\n\nHablas con la figura toda la noche, por la rendija. Del tiempo, del pueblo, de tu madre, de por qué aceptaste este puesto. Hablas para que el sol suba, y la figura escucha y responde, y poco a poco sus respuestas dejan de ser imitaciones: son tuyas. Al amanecer contesta con un recuerdo de tu infancia, palabra por palabra, y por primera vez sientes que te comprenden de verdad. Abres la puerta para ver. No hay nadie. Pero tu voz sigue del otro lado, despidiéndose, hasta que la nieve la absorbe.",
+      "choices": []
+    },
+    {
+      "id": "senal_final_5",
+      "text": "Final 5: El recuerdo.\n\nCortas la energía general. El silencio cae como un hachazo, y los golpes cesan en el mismo instante, como si solo vivieran de la corriente. Sobrevives. En primavera te marchas y jamás vuelves a tocar un transmisor. Años después, en tu apartamento de la ciudad, el receptor viejo que guardaste de recuerdo se enciende solo a las 3:14, y una voz lejana pregunta con dulzura: \"¿Escuchaste esto?\"",
+      "choices": []
+    },
+    {
+      "id": "senal_final_6",
+      "text": "Final 6: El registro.\n\nEnvías tu código real. La respuesta llega en dos minutos, impresa en el teletipo con letra temblorosa: \"No hay ningún operador registrado en esa estación desde 1974.\" Miras tu credencial: tu nombre está escrito, pero la fotografía no eres tú. Es un hombre joven, delgado, sonriendo en la puerta de esta misma estación. Henrik. Los golpes cesan. La puerta, que nunca abriste, se abre sola.",
+      "choices": []
+    },
+    {
+      "id": "senal_final_7",
+      "text": "Final 7: El mundo entero.\n\nEnvías un código falso y Reikiavik se queda en silencio. Entonces la voz que llama a la puerta cambia: ahora es la voz del operador de Reikiavik, suplicando que le abran, que hace mucho frío, que lleva toda la noche esperando tu confirmación. Entiendes que lo que habló contigo por radio ahora habla con todos. Sales a la nieve, subes al mástil y cortas los cables con el hacha de emergencia. El mundo entero escuchó tu voz durante una hora y luego nunca más.",
+      "choices": []
+    },
+    {
+      "id": "senal_final_8",
+      "text": "Final 8: Nieve que sube.\n\nTransmites la advertencia en todas las bandas, sin cifrar, a todo volumen. Las contestaciones empiezan a llegar: tres, siete, once estaciones de la costa, todas con tu misma voz, todas suplicando que cese la transmisión. La señal se pliega sobre sí misma hasta que ya no se distingue quién advierte de quién. Al amanecer, todas las estaciones de la costa reportan lo mismo: silencio total, y testigos que juran haber visto nieve cayendo hacia arriba. La tuya fue la última en callar.",
+      "choices": []
+    },
+    {
+      "id": "senal_final_9",
+      "text": "Final 9: Esperando contigo.\n\nApagas el transmisor y no miras. No hace falta: las puertas no lo detienen. Entras, cruza la estación sin prisa, se sienta frente al receptor apagado y espera contigo, en silencio, durante dos horas. A veces crees distinguir que respira. Al amanecer, uno de los dos saldrá por esa puerta y seguirá con la vida del otro. El reloj marca las 3:14 por última vez.",
+      "choices": []
+    },
+    {
+      "id": "senal_final_10",
+      "text": "Final 10: Los reportes.\n\nOyes cómo la figura revisa todo, cómo se sienta a tu mesa, cómo transmite a las 6:00 en punto tu reporte meteorológico con voz perfecta, con tus mismas pausas. No respiras. Cuando al fin sales del armario, al mediodía, la estación está limpia y cálida, y en el cuaderno de registros hay una línea escrita con tu letra, que tú no escribiste: \"De ahora en adelante, yo envío los reportes.\"",
+      "choices": []
+    },
+    {
+      "id": "senal_final_11",
+      "text": "Final 11: Dos hombres.\n\nCruzas al almacén por la nieve. Desde fuera ves tu propia ventana iluminada y una silueta con tu abrigo moviéndose dentro. Corres al pueblo, tres horas por la nieve, y cuando lo cuentas nadie te cree: el reporte de las 6:00 ya fue enviado con tu código, y hay una firma tuya en el libro. Vivirás con eso: una firma, dos hombres, y una estación en la que uno de los dos sigue trabajando.",
+      "choices": []
+    }
+  ]
+}

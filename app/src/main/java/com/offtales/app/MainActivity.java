@@ -31,10 +31,10 @@ public final class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         repository = new StoryRepository(this);
         try {
-            repository.ensureSampleStories();
-        } catch (IOException error) {
-            Log.e(TAG, "No se pudieron preparar las historias de ejemplo", error);
-            Toast.makeText(this, "No se pudieron preparar las historias de ejemplo", Toast.LENGTH_LONG).show();
+            repository.ensureBundledStories();
+        } catch (IOException | IllegalArgumentException error) {
+            Log.e(TAG, "No se pudieron preparar las historias incluidas", error);
+            Toast.makeText(this, "No se pudieron preparar las historias incluidas", Toast.LENGTH_LONG).show();
         }
 
         LinearLayout content = Ui.column(this);
