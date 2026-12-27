@@ -17,9 +17,15 @@ public final class MistralStoryGenerator {
     private static final String MODEL = "mistral-small-latest";
 
     private final String apiKey;
+    private final String endpoint;
 
     public MistralStoryGenerator(String apiKey) {
+        this(apiKey, ENDPOINT);
+    }
+
+    MistralStoryGenerator(String apiKey, String endpoint) {
         this.apiKey = apiKey;
+        this.endpoint = endpoint;
     }
 
     public Story generate(String genre, String theme, String tone) throws IOException {
@@ -45,7 +51,7 @@ public final class MistralStoryGenerator {
                     .put("content", "Género: " + genre + "\nTema: " + theme + "\nTono: " + tone));
             request.put("messages", messages);
 
-            connection = (HttpURLConnection) new URL(ENDPOINT).openConnection();
+            connection = (HttpURLConnection) new URL(endpoint).openConnection();
             connection.setRequestMethod("POST");
             connection.setConnectTimeout(15000);
             connection.setReadTimeout(60000);

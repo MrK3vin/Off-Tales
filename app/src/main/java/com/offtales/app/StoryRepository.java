@@ -39,7 +39,8 @@ public final class StoryRepository {
     public void ensureBundledStories() throws IOException {
         for (String asset : BUNDLED_STORIES) {
             Story story = StoryJson.fromJson(readAsset(asset));
-            if (getOfflineStory(story.getId()) == null) {
+            Story existing = getOfflineStory(story.getId());
+            if (existing == null || !StoryJson.toJson(existing).equals(StoryJson.toJson(story))) {
                 saveOffline(story);
             }
         }

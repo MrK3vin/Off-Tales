@@ -39,6 +39,17 @@ La clave es opcional para compilar y para usar las historias incluidas. Para gen
 
 El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk` y también está versionado en `dist/off-tales-android-v0.1.0-debug.apk`.
 
+## Cobertura de pruebas
+
+- Modelos, serialización y validación de grafos.
+- Historia de las seis historias incluidas y sus finales.
+- Repositorio local, carga y actualización de historias.
+- Biblioteca: búsqueda y orden.
+- Chat: opciones, historial, persistencia, tamaño de texto y navegación.
+- Formulario de generación y integración de IA con respuestas simuladas en un servidor local.
+
+Las pruebas de actividades usan Robolectric solo en el conjunto de tests. La integración de IA no necesita una clave real durante las pruebas.
+
 ## Uso
 
 1. Abre Off-Tales. Se descargan automáticamente las historias **El faro de las mareas**, **La estación de los relojes**, **El jardín de cristal**, **La señal**, **El último tren** y **El bosque sin nombre**.
