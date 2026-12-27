@@ -36,6 +36,7 @@ public final class CreateStoryActivity extends Activity {
                 this,
                 "Describe la idea. La IA creará todos los nodos, decisiones y finales antes de descargarla."
         ));
+        content.addView(Ui.status(this, "El prototipo genera historias en español."));
 
         content.addView(Ui.status(this, "Género"));
         genreInput = Ui.input(this, "Ej. fantasía", "Fantasía maritima");

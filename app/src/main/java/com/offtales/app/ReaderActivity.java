@@ -3,6 +3,7 @@ package com.offtales.app;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -19,6 +20,9 @@ public final class ReaderActivity extends Activity {
     private static final String EXTRA_STORY_ID = "com.offtales.app.extra.STORY_ID";
     private static final String STATE_NODE = "currentNode";
     private static final String STATE_MESSAGES = "messages";
+    private static final String CHAT_PREFERENCES = "chat_sessions";
+    private static final String READER_PREFERENCES = "reader_preferences";
+    private static final String KEY_TEXT_SIZE = "message_text_size";
 
     private final List<ChatMessage> messages = new ArrayList<>();
     private Story story;
@@ -26,6 +30,9 @@ public final class ReaderActivity extends Activity {
     private LinearLayout messagesContainer;
     private LinearLayout choicesContainer;
     private ScrollView chatScroll;
+    private SharedPreferences chatPreferences;
+    private SharedPreferences readerPreferences;
+    private float messageTextSize = 16;
 
     public static Intent intent(Context context, String storyId) {
         return new Intent(context, ReaderActivity.class).putExtra(EXTRA_STORY_ID, storyId);
@@ -41,31 +48,44 @@ public final class ReaderActivity extends Activity {
             return;
         }
 
+        chatPreferences = getSharedPreferences(CHAT_PREFERENCES, MODE_PRIVATE);
+        readerPreferences = getSharedPreferences(READER_PREFERENCES, MODE_PRIVATE);
+        messageTextSize = clampTextSize(readerPreferences.getFloat(KEY_TEXT_SIZE, 16));
         player = new StoryPlayer(story);
         buildChatLayout();
+
+        String savedNode = null;
+        String savedMessages = null;
         if (savedInstanceState != null) {
+            savedNode = savedInstanceState.getString(STATE_NODE);
+            savedMessages = savedInstanceState.getString(STATE_MESSAGES);
+        } else {
+            savedNode = chatPreferences.getString(storyKey("node"), null);
+            savedMessages = chatPreferences.getString(storyKey("messages"), null);
+        }
+        if (savedNode != null || savedMessages != null) {
             try {
-                player.restore(savedInstanceState.getString(STATE_NODE));
-                restoreMessages(savedInstanceState.getString(STATE_MESSAGES));
+                player.restore(savedNode);
+                restoreMessages(savedMessages);
             } catch (IllegalArgumentException | NullPointerException error) {
-                player = new StoryPlayer(story);
-                messages.clear();
-                messagesContainer.removeAllViews();
+                resetChat();
             }
         }
         if (messages.isEmpty()) {
             appendMessage(new ChatMessage(false, player.getCurrentNode().getText()));
         }
         renderChoices();
+        saveSession();
     }
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
         if (player != null) {
             outState.putString(STATE_NODE, player.getCurrentNodeId());
             outState.putString(STATE_MESSAGES, messagesToJson());
+            saveSession();
         }
+        super.onSaveInstanceState(outState);
     }
 
     private void showUnavailableStory() {
@@ -75,6 +95,7 @@ public final class ReaderActivity extends Activity {
                 this,
                 "Descarga la historia desde la pantalla de creación antes de abrir el chat sin conexión."
         ));
+        content.addView(Ui.primaryButton(this, "Volver a la biblioteca", view -> finish()));
         setContentView(Ui.scroll(this, content));
     }
 
@@ -87,6 +108,11 @@ public final class ReaderActivity extends Activity {
         header.setBackgroundColor(getColor(R.color.surface));
         header.addView(Ui.title(this, story.getTitle()));
         header.addView(Ui.status(this, "Conversación sin conexión · el historial se conserva"));
+        header.addView(Ui.textSizeControls(
+                this,
+                view -> changeTextSize(-2),
+                view -> changeTextSize(2)
+        ));
         root.addView(header, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -118,7 +144,12 @@ public final class ReaderActivity extends Activity {
 
     private void appendMessage(ChatMessage message) {
         messages.add(message);
-        messagesContainer.addView(Ui.chatBubble(this, message.text, message.fromUser));
+        messagesContainer.addView(Ui.chatBubble(
+                this,
+                message.text,
+                message.fromUser,
+                messageTextSize
+        ));
         scrollToBottom();
     }
 
@@ -127,6 +158,7 @@ public final class ReaderActivity extends Activity {
         appendMessage(new ChatMessage(true, choice.getLabel()));
         appendMessage(new ChatMessage(false, player.getCurrentNode().getText()));
         renderChoices();
+        saveSession();
     }
 
     private void renderChoices() {
@@ -147,6 +179,51 @@ public final class ReaderActivity extends Activity {
             }
         }
         scrollToBottom();
+    }
+
+    private void renderMessages() {
+        messagesContainer.removeAllViews();
+        for (ChatMessage message : messages) {
+            messagesContainer.addView(Ui.chatBubble(
+                    this,
+                    message.text,
+                    message.fromUser,
+                    messageTextSize
+            ));
+        }
+    }
+
+    private void changeTextSize(float delta) {
+        messageTextSize = clampTextSize(messageTextSize + delta);
+        readerPreferences.edit().putFloat(KEY_TEXT_SIZE, messageTextSize).apply();
+        renderMessages();
+        scrollToBottom();
+    }
+
+    private void saveSession() {
+        if (player == null || chatPreferences == null) {
+            return;
+        }
+        chatPreferences.edit()
+                .putString(storyKey("node"), player.getCurrentNodeId())
+                .putString(storyKey("messages"), messagesToJson())
+                .apply();
+    }
+
+    private void resetChat() {
+        player = new StoryPlayer(story);
+        messages.clear();
+        messagesContainer.removeAllViews();
+        if (chatPreferences != null) {
+            chatPreferences.edit()
+                    .remove(storyKey("node"))
+                    .remove(storyKey("messages"))
+                    .apply();
+        }
+    }
+
+    private String storyKey(String suffix) {
+        return story.getId() + "." + suffix;
     }
 
     private void scrollToBottom() {
@@ -172,6 +249,7 @@ public final class ReaderActivity extends Activity {
     private void restoreMessages(String json) {
         messages.clear();
         if (json == null) {
+            renderMessages();
             return;
         }
         try {
@@ -183,13 +261,14 @@ public final class ReaderActivity extends Activity {
                         object.getString("text")
                 ));
             }
-            messagesContainer.removeAllViews();
-            for (ChatMessage message : messages) {
-                messagesContainer.addView(Ui.chatBubble(this, message.text, message.fromUser));
-            }
+            renderMessages();
         } catch (JSONException error) {
             throw new IllegalArgumentException("No se pudo restaurar el chat", error);
         }
+    }
+
+    private static float clampTextSize(float size) {
+        return Math.max(14, Math.min(24, size));
     }
 
     private static final class ChatMessage {

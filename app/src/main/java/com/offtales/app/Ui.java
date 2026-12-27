@@ -94,6 +94,10 @@ public final class Ui {
     }
 
     public static LinearLayout chatBubble(Context context, String text, boolean fromUser) {
+        return chatBubble(context, text, fromUser, 16);
+    }
+
+    public static LinearLayout chatBubble(Context context, String text, boolean fromUser, float textSize) {
         LinearLayout bubble = new LinearLayout(context);
         bubble.setOrientation(LinearLayout.VERTICAL);
         int padding = dp(context, 14);
@@ -120,18 +124,48 @@ public final class Ui {
         bubble.setLayoutParams(params);
 
         int labelColor = context.getColor(fromUser ? R.color.on_primary : R.color.muted);
-        TextView label = textView(context, fromUser ? "Tú" : "Off-Tales", 12, labelColor);
+        TextView label = textView(
+                context,
+                fromUser ? "Tú" : "Off-Tales",
+                Math.max(12, textSize - 4),
+                labelColor
+        );
         label.setTypeface(label.getTypeface(), android.graphics.Typeface.BOLD);
         bubble.addView(label);
         TextView body = textView(
                 context,
                 text,
-                16,
+                textSize,
                 context.getColor(fromUser ? R.color.on_primary : R.color.text)
         );
         body.setLineSpacing(dp(context, 3), 1.0f);
         bubble.addView(body);
         return bubble;
+    }
+
+    public static LinearLayout textSizeControls(
+            Context context,
+            View.OnClickListener decrease,
+            View.OnClickListener increase
+    ) {
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+
+        TextView label = textView(context, "Tamaño del texto", 14, context.getColor(R.color.muted));
+        LinearLayout.LayoutParams labelParams = (LinearLayout.LayoutParams) label.getLayoutParams();
+        labelParams.width = 0;
+        labelParams.weight = 1;
+        label.setLayoutParams(labelParams);
+        row.addView(label);
+
+        Button decreaseButton = secondaryButton(context, "A−", decrease);
+        setCompactButtonParams(decreaseButton);
+        row.addView(decreaseButton);
+        Button increaseButton = secondaryButton(context, "A+", increase);
+        setCompactButtonParams(increaseButton);
+        row.addView(increaseButton);
+        return row;
     }
 
     public static LinearLayout card(Context context) {
@@ -212,6 +246,13 @@ public final class Ui {
                 horizontalPadding,
                 dp(button.getContext(), 10)
         );
+    }
+
+    private static void setCompactButtonParams(Button button) {
+        LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) button.getLayoutParams();
+        params.width = LinearLayout.LayoutParams.WRAP_CONTENT;
+        params.leftMargin = dp(button.getContext(), 6);
+        button.setLayoutParams(params);
     }
 
     private static void setMargins(View view, int top, int bottom) {
