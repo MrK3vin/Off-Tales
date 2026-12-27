@@ -32,6 +32,10 @@ public final class StoryPlayer {
         throw new IllegalArgumentException("La decisión no pertenece al nodo actual");
     }
 
+    public void restart() {
+        currentNodeId = story.getStartNodeId();
+    }
+
     public void restore(String currentNodeId) {
         if (story.getNode(currentNodeId) == null) {
             throw new IllegalArgumentException("El nodo restaurado no existe");

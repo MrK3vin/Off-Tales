@@ -179,6 +179,7 @@ public final class ReaderActivity extends Activity {
                     this,
                     "El chat conserva todo el recorrido de la historia."
             ));
+            choicesContainer.addView(Ui.primaryButton(this, "Reiniciar historia", view -> restartStory()));
         } else {
             choicesContainer.addView(Ui.sectionTitle(this, "¿Qué quieres hacer?"));
             for (Choice choice : node.getChoices()) {
@@ -188,6 +189,16 @@ public final class ReaderActivity extends Activity {
             }
         }
         scrollToBottom();
+    }
+
+    private void restartStory() {
+        if (!player.getCurrentNode().isEnding()) {
+            return;
+        }
+        player.restart();
+        appendMessage(new ChatMessage(false, player.getCurrentNode().getText()));
+        renderChoices();
+        saveSession();
     }
 
     private void renderMessages() {

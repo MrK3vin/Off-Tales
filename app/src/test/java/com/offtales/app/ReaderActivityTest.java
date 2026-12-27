@@ -15,6 +15,7 @@ import org.robolectric.android.controller.ActivityController;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
@@ -102,6 +103,32 @@ public class ReaderActivityTest {
     }
 
     @Test
+    public void restartButtonRestartsOnlyAfterAnEnding() {
+        ActivityController<ReaderActivity> controller = startReader();
+        try {
+            ReaderActivity activity = controller.get();
+            View root = activity.getWindow().getDecorView();
+            assertNull(AndroidTestUtils.findButton(root, "Reiniciar historia"));
+
+            clickChoice(controller, "Buscar a la guardiana entre las rocas");
+            clickChoice(controller, "Ayudarla a preparar el faro");
+            clickChoice(controller, "Encender el faro para ahuyentar la tormenta");
+
+            Button restart = AndroidTestUtils.findButton(root, "Reiniciar historia");
+            assertNotNull(restart);
+            int messagesBeforeRestart = AndroidTestUtils.countText(root, "Off-Tales");
+
+            restart.performClick();
+
+            assertEquals(messagesBeforeRestart + 1, AndroidTestUtils.countText(root, "Off-Tales"));
+            assertNotNull(AndroidTestUtils.findButton(root, "Buscar a la guardiana entre las rocas"));
+            assertNull(AndroidTestUtils.findButton(root, "Reiniciar historia"));
+        } finally {
+            controller.destroy();
+        }
+    }
+
+    @Test
     public void backButtonOpensTheLibrary() {
         ActivityController<ReaderActivity> controller = startReader();
         try {
@@ -121,6 +148,15 @@ public class ReaderActivityTest {
         } finally {
             controller.destroy();
         }
+    }
+
+    private static void clickChoice(ActivityController<ReaderActivity> controller, String label) {
+        Button choice = AndroidTestUtils.findButton(
+                controller.get().getWindow().getDecorView(),
+                label
+        );
+        assertNotNull(choice);
+        choice.performClick();
     }
 
     private ActivityController<ReaderActivity> startReader() {

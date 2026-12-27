@@ -32,6 +32,16 @@ public class StoryPlayerTest {
     }
 
     @Test
+    public void restartReturnsToTheStart() throws Exception {
+        StoryPlayer player = new StoryPlayer(sampleStory());
+        player.choose("buscar_guardiana");
+
+        player.restart();
+
+        assertEquals("faro_inicio", player.getCurrentNodeId());
+    }
+
+    @Test
     public void restoreKeepsOfflinePosition() throws Exception {
         StoryPlayer player = new StoryPlayer(sampleStory());
         player.choose("subir_faro");

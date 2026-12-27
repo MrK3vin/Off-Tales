@@ -55,7 +55,7 @@ Las pruebas de actividades usan Robolectric solo en el conjunto de tests. La int
 1. Abre Off-Tales. Se descargan automáticamente las historias **El faro de las mareas**, **La estación de los relojes**, **El jardín de cristal**, **La señal**, **El último tren** y **El bosque sin nombre**.
 2. Pulsa **Crear una historia con IA** y completa género, tema y tono.
 3. Genera la historia y pulsa **Descargar para jugar sin conexión**.
-4. En el chat, elige una opción. Los mensajes anteriores permanecen visibles, el progreso se guarda en el dispositivo y no hay un botón para retroceder en la decisión.
+4. En el chat, elige una opción. Los mensajes anteriores permanecen visibles, el progreso se guarda en el dispositivo y no hay un botón para retroceder en la decisión. Al llegar a un final, **Reiniciar historia** vuelve al inicio conservando el chat.
 5. Usa los controles **A− / A+** para ajustar la lectura y la búsqueda de la biblioteca para encontrar historias rápidamente.
 
 Los botones **Volver a la biblioteca** permiten salir de la generación o del chat sin deshacer la decisión ni borrar el progreso.
