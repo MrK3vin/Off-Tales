@@ -38,7 +38,8 @@ public final class CreateStoryActivity extends Activity {
                 this,
                 "Describe la idea. La IA creará todos los nodos, decisiones y finales antes de descargarla."
         ));
-        content.addView(Ui.status(this, "El prototipo genera historias en español."));
+        content.addView(Ui.status(this,
+                "Sin cuenta: OVHcloud y AI Horde. Si fallan, se usará Mistral solo si ya está configurada."));
 
         content.addView(Ui.status(this, "Género"));
         genreInput = Ui.input(this, "Ej. fantasía", "Fantasía maritima");
@@ -90,7 +91,7 @@ public final class CreateStoryActivity extends Activity {
         status.setText(getString(R.string.status_generating));
         executor.execute(() -> {
             try {
-                Story story = new MistralStoryGenerator(BuildConfig.MISTRAL_API_KEY)
+                Story story = new AiStoryGenerator(BuildConfig.MISTRAL_API_KEY)
                         .generate(genre, theme, tone);
                 mainHandler.post(() -> showPreview(story));
             } catch (Exception error) {
