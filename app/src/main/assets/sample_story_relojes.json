@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "sample-estacion-relojes",
+  "title": "La estación de los relojes",
+  "summary": "Un viajero debe reiniciar un tren temporal antes de que el amanecer borre la ciudad.",
+  "genre": "Ciencia ficción",
+  "theme": "Un viaje imposible a través de una estación suspendida en el tiempo",
+  "tone": "Aventurero y melancólico",
+  "startNodeId": "inicio",
+  "nodes": [
+    {
+      "id": "inicio",
+      "text": "El tren de la medianoche lleva detenido treinta años. La maquinista te mira desde la cabina mientras los relojes del andén empiezan a retroceder.",
+      "choices": [
+        {
+          "id": "hablar_maquinista",
+          "label": "Hablar con la maquinista",
+          "nextNodeId": "maquinista"
+        },
+        {
+          "id": "explorar_anden",
+          "label": "Explorar el andén antes de que suene la alarma",
+          "nextNodeId": "anden"
+        },
+        {
+          "id": "revisar_tablero",
+          "label": "Revisar el tablero de control",
+          "nextNodeId": "tablero"
+        },
+        {
+          "id": "tomar_tren",
+          "label": "Subir al tren sin hacer preguntas",
+          "nextNodeId": "final_amanecer"
+        }
+      ]
+    },
+    {
+      "id": "maquinista",
+      "text": "La maquinista explica que el motor necesita una decisión humana para reiniciarse. También confiesa que el tren transporta algo que nadie debería descubrir.",
+      "choices": [
+        {
+          "id": "ayudar_reinicio",
+          "label": "Ayudarla a reiniciar el motor",
+          "nextNodeId": "final_amanecer"
+        },
+        {
+          "id": "preguntar_secreto",
+          "label": "Preguntar qué viaja en la última sala",
+          "nextNodeId": "secreto"
+        },
+        {
+          "id": "rescatar_pasajeros",
+          "label": "Rescatar a los pasajeros dormidos",
+          "nextNodeId": "pasajeros"
+        },
+        {
+          "id": "volver_inicio",
+          "label": "Volver al andén para pensar",
+          "nextNodeId": "inicio"
+        }
+      ]
+    },
+    {
+      "id": "anden",
+      "text": "Entre las vías encuentras un reloj de bolsillo que marca la hora exacta de tu partida. Una alarma lejana parece venir del interior del tren.",
+      "choices": [
+        {
+          "id": "seguir_reloj",
+          "label": "Seguir las agujas hasta el reloj central",
+          "nextNodeId": "secreto"
+        },
+        {
+          "id": "avisar_pasajeros",
+          "label": "Advertir a los pasajeros",
+          "nextNodeId": "pasajeros"
+        },
+        {
+          "id": "reiniciar_manual",
+          "label": "Reiniciar el tren desde el panel manual",
+          "nextNodeId": "final_amanecer"
+        },
+        {
+          "id": "abandonar_estacion",
+          "label": "Abandonar la estación",
+          "nextNodeId": "final_vacio"
+        }
+      ]
+    },
+    {
+      "id": "tablero",
+      "text": "El tablero muestra tres protocolos: devolver el tren al presente, conservar su órbita temporal o borrar todas las líneas del mapa.",
+      "choices": [
+        {
+          "id": "activar_protocolo",
+          "label": "Activar la órbita temporal",
+          "nextNodeId": "final_eco"
+        },
+        {
+          "id": "buscar_maquinista",
+          "label": "Buscar a la maquinista",
+          "nextNodeId": "maquinista"
+        },
+        {
+          "id": "examinar_anden",
+          "label": "Examinar el andén",
+          "nextNodeId": "anden"
+        },
+        {
+          "id": "destruir_tablero",
+          "label": "Destruir el tablero",
+          "nextNodeId": "final_vacio"
+        }
+      ]
+    },
+    {
+      "id": "secreto",
+      "text": "El reloj central revela que la estación no detiene el tiempo: lo guarda para impedir una catástrofe. Aún puedes elegir qué hacer con esa verdad.",
+      "choices": [
+        {
+          "id": "destruir_reloj",
+          "label": "Destruir el reloj central",
+          "nextNodeId": "final_vacio"
+        },
+        {
+          "id": "compartir_verdad",
+          "label": "Compartir la verdad con la maquinista",
+          "nextNodeId": "final_amanecer"
+        },
+        {
+          "id": "conservar_reloj",
+          "label": "Conservar el reloj para proteger la estación",
+          "nextNodeId": "final_eco"
+        },
+        {
+          "id": "volver_tablero",
+          "label": "Volver al tablero de control",
+          "nextNodeId": "tablero"
+        }
+      ]
+    },
+    {
+      "id": "pasajeros",
+      "text": "Los pasajeros despiertan con recuerdos de vidas que nunca vivieron. El tren se empieza a mover y solo queda tiempo para una última decisión.",
+      "choices": [
+        {
+          "id": "guiar_a_seguridad",
+          "label": "Guiar a los pasajeros hasta la salida",
+          "nextNodeId": "final_amanecer"
+        },
+        {
+          "id": "quedar_atrapado",
+          "label": "Quedarte a bordo con ellos",
+          "nextNodeId": "final_vacio"
+        },
+        {
+          "id": "llevar_reloj",
+          "label": "Llevarte el reloj de bolsillo",
+          "nextNodeId": "final_eco"
+        },
+        {
+          "id": "buscar_maquinista",
+          "label": "Buscar a la maquinista",
+          "nextNodeId": "maquinista"
+        }
+      ]
+    },
+    {
+      "id": "final_amanecer",
+      "text": "El tren cruza el umbral del amanecer y la ciudad recupera el tiempo. La maquinista sonríe: esta vez, el futuro será una decisión compartida.",
+      "choices": []
+    },
+    {
+      "id": "final_vacio",
+      "text": "La estación desaparece entre una ráfaga de engranajes. En el vacío, un único reloj sigue marcando la hora de algo que ya no recuerda.",
+      "choices": []
+    },
+    {
+      "id": "final_eco",
+      "text": "El tren entra en órbita alrededor de la medianoche. Cada noche regresarás a esta estación, pero ahora conocerás el precio de cada vuelta.",
+      "choices": []
+    }
+  ]
+}

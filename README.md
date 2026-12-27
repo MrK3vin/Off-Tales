@@ -18,7 +18,7 @@ El prototipo incluye:
 - Validación del grafo completo: nodos accesibles, decisiones válidas y al menos un final.
 - Lector sin conexión tipo chat con historial visible, cuatro opciones por decisión, progreso guardado y controles de tamaño de texto.
 - Biblioteca con búsqueda por título, género o tema y orden alfabético.
-- Historia de ejemplo incluida para probar el modo sin conexión sin necesidad de configurar una clave de IA.
+- Tres historias de ejemplo incluidas para probar el modo sin conexión sin necesidad de configurar una clave de IA.
 
 ## Compilar y probar
 
@@ -41,7 +41,7 @@ El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk` y
 
 ## Uso
 
-1. Abre Off-Tales. La historia **El faro de las mareas** se descarga automáticamente como ejemplo sin conexión.
+1. Abre Off-Tales. Las historias **El faro de las mareas**, **La estación de los relojes** y **El jardín de cristal** se descargan automáticamente como ejemplos sin conexión.
 2. Pulsa **Crear una historia con IA** y completa género, tema y tono.
 3. Genera la historia y pulsa **Descargar para jugar sin conexión**.
 4. En el chat, elige una de las cuatro opciones. Los mensajes anteriores permanecen visibles, el progreso se guarda en el dispositivo y no hay un botón para retroceder en la decisión.

@@ -18,7 +18,11 @@ import java.util.regex.Pattern;
 
 public final class StoryRepository {
     private static final String TAG = "StoryRepository";
-    private static final String SAMPLE_ASSET = "sample_story.json";
+    private static final String[] SAMPLE_ASSETS = {
+            "sample_story.json",
+            "sample_story_relojes.json",
+            "sample_story_jardin.json"
+    };
     private static final Pattern SAFE_STORY_ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]{0,79}");
 
     private final Context context;
@@ -29,11 +33,13 @@ public final class StoryRepository {
         this.directory = new File(context.getFilesDir(), "stories");
     }
 
-    public void ensureSampleStory() throws IOException {
-        if (getOfflineStory("sample-faro-mareas") != null) {
-            return;
+    public void ensureSampleStories() throws IOException {
+        for (String asset : SAMPLE_ASSETS) {
+            Story story = StoryJson.fromJson(readAsset(asset));
+            if (getOfflineStory(story.getId()) == null) {
+                saveOffline(story);
+            }
         }
-        saveOffline(StoryJson.fromJson(readAsset(SAMPLE_ASSET)));
     }
 
     public void saveOffline(Story story) throws IOException {

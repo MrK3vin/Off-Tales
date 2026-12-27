@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "sample-jardin-cristal",
+  "title": "El jardín de cristal",
+  "summary": "Una botánica debe devolver la memoria a un jardín encantado antes de que sus flores se conviertan en espejos.",
+  "genre": "Fantasía urbana",
+  "theme": "Un jardín suspendido entre los sueños de quienes lo visitaron",
+  "tone": "Poético e inquietante",
+  "startNodeId": "inicio",
+  "nodes": [
+    {
+      "id": "inicio",
+      "text": "El jardín aparece entre dos edificios y todas sus flores son de cristal. Una guardiana te espera junto al invernadero mientras un sendero se pierde en la niebla.",
+      "choices": [
+        {
+          "id": "hablar_guardiana",
+          "label": "Hablar con la guardiana",
+          "nextNodeId": "guardiana"
+        },
+        {
+          "id": "examinar_invernadero",
+          "label": "Examinar el invernadero",
+          "nextNodeId": "invernadero"
+        },
+        {
+          "id": "seguir_sendero",
+          "label": "Seguir el sendero de la niebla",
+          "nextNodeId": "sendero"
+        },
+        {
+          "id": "romper_cristal",
+          "label": "Romper una flor de cristal",
+          "nextNodeId": "final_olvido"
+        }
+      ]
+    },
+    {
+      "id": "guardiana",
+      "text": "La guardiana revela que el jardín guarda los recuerdos que sus visitantes quisieron olvidar. Para liberarlo necesita una semilla y una decisión valiente.",
+      "choices": [
+        {
+          "id": "ayudar_ritual",
+          "label": "Ayudarla con el ritual de la memoria",
+          "nextNodeId": "final_memoria"
+        },
+        {
+          "id": "preguntar_origen",
+          "label": "Preguntar por el origen del jardín",
+          "nextNodeId": "secreto"
+        },
+        {
+          "id": "explorar_invernadero",
+          "label": "Buscar la semilla en el invernadero",
+          "nextNodeId": "invernadero"
+        },
+        {
+          "id": "abandonar_jardin",
+          "label": "Abandonar el jardín",
+          "nextNodeId": "final_olvido"
+        }
+      ]
+    },
+    {
+      "id": "invernadero",
+      "text": "Entre los espejos del invernadero crece una semilla negra. Cada reflejo te muestra un recuerdo distinto, incluido uno que pertenece a la guardiana.",
+      "choices": [
+        {
+          "id": "recolectar_semilla",
+          "label": "Recolectar la semilla negra",
+          "nextNodeId": "secreto"
+        },
+        {
+          "id": "liberar_espiritus",
+          "label": "Liberar a los espíritus atrapados en los espejos",
+          "nextNodeId": "final_memoria"
+        },
+        {
+          "id": "romper_espejo",
+          "label": "Romper el espejo central",
+          "nextNodeId": "final_olvido"
+        },
+        {
+          "id": "buscar_guardiana",
+          "label": "Buscar a la guardiana",
+          "nextNodeId": "guardiana"
+        }
+      ]
+    },
+    {
+      "id": "sendero",
+      "text": "El sendero está marcado con luces que imitan recuerdos felices. Al fondo se distingue un puente de cristal y una figura que podría ser la guardiana.",
+      "choices": [
+        {
+          "id": "seguir_luces",
+          "label": "Seguir las luces hasta su origen",
+          "nextNodeId": "secreto"
+        },
+        {
+          "id": "rescatar_guardiana",
+          "label": "Rescatar a la figura del puente",
+          "nextNodeId": "guardiana"
+        },
+        {
+          "id": "cruzar_puente",
+          "label": "Cruzar el puente de cristal",
+          "nextNodeId": "final_viaje"
+        },
+        {
+          "id": "volver_inicio",
+          "label": "Volver a la entrada del jardín",
+          "nextNodeId": "inicio"
+        }
+      ]
+    },
+    {
+      "id": "secreto",
+      "text": "Las luces pertenecen a los recuerdos robados al jardín. La semilla puede devolverlos, pero también contiene la promesa de un viaje sin regreso.",
+      "choices": [
+        {
+          "id": "devolver_memoria",
+          "label": "Devolver la memoria al jardín",
+          "nextNodeId": "final_memoria"
+        },
+        {
+          "id": "conservar_semilla",
+          "label": "Conservar la semilla para cruzar el umbral",
+          "nextNodeId": "final_viaje"
+        },
+        {
+          "id": "destruir_jardin",
+          "label": "Destruir el jardín y sus recuerdos",
+          "nextNodeId": "final_olvido"
+        },
+        {
+          "id": "volver_sendero",
+          "label": "Volver al sendero de las luces",
+          "nextNodeId": "sendero"
+        }
+      ]
+    },
+    {
+      "id": "final_memoria",
+      "text": "Las flores recuperan el color y los visitantes recuerdan sus historias. El jardín queda libre, aunque la guardiana conserva una semilla para el próximo soñador.",
+      "choices": []
+    },
+    {
+      "id": "final_olvido",
+      "text": "El cristal se vuelve arena y el jardín desaparece. En la ciudad no queda más rastro de quienes alguna vez soñaron con él.",
+      "choices": []
+    },
+    {
+      "id": "final_viaje",
+      "text": "El puente se abre hacia un horizonte desconocido. Cruzas con la semilla en la mano mientras el jardín te despide con miles de recuerdos.",
+      "choices": []
+    }
+  ]
+}

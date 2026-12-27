@@ -7,6 +7,7 @@ import org.junit.Test;
 import java.nio.file.Files;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class StoryJsonTest {
     @Test
@@ -74,13 +75,35 @@ public class StoryJsonTest {
         }
     }
 
+    @Test
+    public void bundledStoriesContainCompleteBranchingGraphs() throws Exception {
+        String[] assets = {
+                "sample_story.json",
+                "sample_story_relojes.json",
+                "sample_story_jardin.json"
+        };
+
+        for (String asset : assets) {
+            Story story = StoryJson.fromJson(storyJson(asset).toString());
+
+            assertTrue(asset, story.getEndingCount() >= 2);
+            for (StoryNode node : story.getNodes()) {
+                assertEquals(asset, node.isEnding() ? 0 : 4, node.getChoices().size());
+            }
+        }
+    }
+
     private static Story sampleStory() throws Exception {
         return StoryJson.fromJson(sampleJson().toString());
     }
 
     private static JSONObject sampleJson() throws Exception {
+        return storyJson("sample_story.json");
+    }
+
+    private static JSONObject storyJson(String asset) throws Exception {
         return new JSONObject(new String(
-                Files.readAllBytes(java.nio.file.Paths.get("src/main/assets/sample_story.json")),
+                Files.readAllBytes(java.nio.file.Paths.get("src/main/assets", asset)),
                 java.nio.charset.StandardCharsets.UTF_8
         ));
     }
