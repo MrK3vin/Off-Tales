@@ -31,6 +31,7 @@ public final class CreateStoryActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         LinearLayout content = Ui.column(this);
+        content.addView(Ui.backButton(this, view -> finish()));
         content.addView(Ui.title(this, "Nueva historia"));
         content.addView(Ui.subtitle(
                 this,

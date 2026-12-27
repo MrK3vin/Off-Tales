@@ -106,6 +106,7 @@ public final class ReaderActivity extends Activity {
 
         LinearLayout header = Ui.column(this);
         header.setBackgroundColor(getColor(R.color.surface));
+        header.addView(Ui.backButton(this, view -> finish()));
         header.addView(Ui.title(this, story.getTitle()));
         header.addView(Ui.status(this, "Conversación sin conexión · el historial se conserva"));
         header.addView(Ui.textSizeControls(

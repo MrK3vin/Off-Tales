@@ -93,6 +93,12 @@ public final class Ui {
         return button;
     }
 
+    public static Button backButton(Context context, View.OnClickListener listener) {
+        Button button = secondaryButton(context, "Volver a la biblioteca", listener);
+        setCompactButtonParams(button);
+        return button;
+    }
+
     public static LinearLayout chatBubble(Context context, String text, boolean fromUser) {
         return chatBubble(context, text, fromUser, 16);
     }

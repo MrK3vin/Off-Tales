@@ -47,6 +47,8 @@ El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk` y
 4. En el chat, elige una de las cuatro opciones. Los mensajes anteriores permanecen visibles, el progreso se guarda en el dispositivo y no hay un botón para retroceder en la decisión.
 5. Usa los controles **A− / A+** para ajustar la lectura y la búsqueda de la biblioteca para encontrar historias rápidamente.
 
+Los botones **Volver a la biblioteca** permiten salir de la generación o del chat sin deshacer la decisión ni borrar el progreso.
+
 La generación necesita internet y una clave válida. La descarga guarda el JSON completo en el almacenamiento interno de la app; el lector no realiza peticiones de red.
 
 ## Formato de historia
