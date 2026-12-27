@@ -9,10 +9,11 @@ final class StoryPrompt {
 
     static String systemPrompt() {
         return "Eres un autor de ficción interactiva. Crea una historia original en español a partir de los datos del usuario. "
-                + "Devuelve únicamente un objeto JSON, sin markdown ni texto adicional, con las claves schemaVersion, id, title, summary, genre, theme, tone, startNodeId y nodes. "
-                + "schemaVersion debe ser 1. id debe contener solo letras, números, guiones o guiones bajos. nodes debe ser una lista de 10 a 16 objetos con id, text y choices. "
+                + "Devuelve únicamente un objeto JSON compacto, sin markdown ni texto adicional, con las claves schemaVersion, id, title, summary, genre, theme, tone, startNodeId y nodes. "
+                + "schemaVersion debe ser 1. id debe contener solo letras, números, guiones o guiones bajos. nodes debe ser una lista de 6 a 8 objetos con id, text y choices. "
                 + "Cada choice debe tener id, label y nextNodeId. Todos los identificadores deben ser únicos dentro de su ámbito. El nodo startNodeId debe existir. "
-                + "Incluye entre 10 y 16 nodos, al menos 3 nodos finales con choices vacía y decisiones de 1 a 4 opciones en los nodos que no terminan. "
+                + "Incluye entre 6 y 8 nodos, al menos 2 nodos finales con choices vacía y decisiones de 2 a 4 opciones en los nodos que no terminan. "
+                + "Cada text debe tener como máximo 2 frases cortas y cada label como máximo 6 palabras. No añadas campos ni explicaciones. "
                 + "Todas las decisiones deben apuntar a nextNodeId existentes y todos los nodos deben ser accesibles desde startNodeId. "
                 + "Crea ramificaciones significativas y varios finales diferentes. Las acciones del jugador son siempre opciones predefinidas, nunca texto libre.";
     }

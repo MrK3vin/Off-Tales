@@ -52,8 +52,9 @@ public class AnonymousStoryGeneratorTest {
         assertNull(post.header("authorization"));
         JSONObject body = new JSONObject(post.body());
         assertEquals("Olala-v1.0-mini-7A1B", body.getString("model"));
+        assertEquals(1024, body.getInt("max_tokens"));
         assertFalse(body.has("models"));
-        assertTrue(body.getJSONArray("messages").toString().contains("JSON"));
+        assertTrue(body.getJSONArray("messages").toString().contains("6 a 8"));
     }
 
     @Test
@@ -107,6 +108,27 @@ public class AnonymousStoryGeneratorTest {
     }
 
     @Test
+    public void truncatedResponseIsReportedWithoutParsingOrExposingJson() throws Exception {
+        server = new LocalApiServer();
+        server.enqueue(200, new JSONObject().put("data", new JSONArray()
+                .put(ovhModel("Olala-v1.0-mini-7A1B", "0", "0", 16384)))
+                .toString());
+        server.enqueue(200, chatResponse("{\"nodes\":[", "length"));
+
+        try {
+            new AnonymousStoryGenerator(
+                    AnonymousStoryGenerator.Provider.OVH_CLOUD,
+                    server.baseUrl()
+            ).generate("Fantasía", "Prueba", "Suspense");
+            fail("Debe detectar una respuesta truncada");
+        } catch (IOException error) {
+            assertTrue(error.getMessage().contains("límite de tokens"));
+            assertFalse(error.getMessage().contains("nodes"));
+        }
+        assertEquals(2, server.requests().size());
+    }
+
+    @Test
     public void paidOnlyCatalogIsRejected() throws Exception {
         server = new LocalApiServer();
         server.enqueue(200, new JSONObject().put("data", new JSONArray()
@@ -147,8 +169,13 @@ public class AnonymousStoryGeneratorTest {
     }
 
     private static String chatResponse(String content) throws Exception {
+        return chatResponse(content, "stop");
+    }
+
+    private static String chatResponse(String content, String finishReason) throws Exception {
         return new JSONObject()
                 .put("choices", new JSONArray().put(new JSONObject()
+                        .put("finish_reason", finishReason)
                         .put("message", new JSONObject().put("content", content))))
                 .toString();
     }

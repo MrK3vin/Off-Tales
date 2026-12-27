@@ -74,10 +74,11 @@ public final class MistralStoryGenerator implements StoryGenerator {
             }
 
             JSONObject response = new JSONObject(read(connection.getInputStream()));
-            String content = response.getJSONArray("choices")
-                    .getJSONObject(0)
-                    .getJSONObject("message")
-                    .getString("content");
+            JSONObject choice = response.getJSONArray("choices").getJSONObject(0);
+            if ("length".equals(choice.optString("finish_reason"))) {
+                throw new IOException("Mistral cortó la historia por el límite de tokens");
+            }
+            String content = choice.getJSONObject("message").getString("content");
             return StoryPrompt.parse(content);
         } catch (JSONException error) {
             throw new IOException("Respuesta de Mistral con formato inválido", error);

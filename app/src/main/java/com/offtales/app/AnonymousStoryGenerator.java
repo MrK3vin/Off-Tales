@@ -25,7 +25,7 @@ public final class AnonymousStoryGenerator implements StoryGenerator {
 
     private static final String OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1";
     private static final String HORDE_BASE_URL = "https://oai.aihorde.net/v1";
-    private static final int MAX_TOKENS = 3000;
+    private static final int MAX_TOKENS = 1024;
     private static final int MIN_CONTEXT = 8192;
 
     private final Provider provider;
@@ -80,10 +80,11 @@ public final class AnonymousStoryGenerator implements StoryGenerator {
                 throw httpError("generar la historia", response);
             }
             JSONObject root = new JSONObject(response.body);
-            String content = root.getJSONArray("choices")
-                    .getJSONObject(0)
-                    .getJSONObject("message")
-                    .getString("content");
+            JSONObject choice = root.getJSONArray("choices").getJSONObject(0);
+            if ("length".equals(choice.optString("finish_reason"))) {
+                throw new IOException(getProviderName() + " cortó la historia por el límite de tokens");
+            }
+            String content = choice.getJSONObject("message").getString("content");
             return StoryPrompt.parse(content);
         } catch (JSONException error) {
             throw new IOException(getProviderName() + " devolvió una respuesta con formato inválido", error);

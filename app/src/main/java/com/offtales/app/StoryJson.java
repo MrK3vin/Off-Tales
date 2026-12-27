@@ -66,7 +66,7 @@ public final class StoryJson {
             validate(story);
             return story;
         } catch (JSONException error) {
-            throw new IllegalArgumentException("JSON de historia inválido: " + error.getMessage(), error);
+            throw new IllegalArgumentException("JSON de historia inválido o incompleto", error);
         }
     }
 

@@ -103,6 +103,16 @@ public class StoryJsonTest {
         }
     }
 
+    @Test
+    public void malformedJsonDoesNotExposeSource() {
+        try {
+            StoryJson.fromJson("{\"schemaVersion\":1,\"nodes\":[");
+            throw new AssertionError("Debe rechazar JSON incompleto");
+        } catch (IllegalArgumentException error) {
+            assertEquals("JSON de historia inválido o incompleto", error.getMessage());
+        }
+    }
+
     private static Story sampleStory() throws Exception {
         return StoryJson.fromJson(sampleJson().toString());
     }

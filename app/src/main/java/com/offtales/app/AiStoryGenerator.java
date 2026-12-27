@@ -41,7 +41,7 @@ public final class AiStoryGenerator implements StoryGenerator {
             }
         }
         String detail = errors.isEmpty() ? "No hay proveedores disponibles." : String.join(" | ", errors);
-        throw new IOException("No se pudo generar la historia. " + detail);
+        throw new IOException(detail);
     }
 
     @Override

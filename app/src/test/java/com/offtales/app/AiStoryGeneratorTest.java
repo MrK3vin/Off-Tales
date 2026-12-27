@@ -41,6 +41,7 @@ public class AiStoryGeneratorTest {
             assertTrue(error.getMessage().contains("OVHcloud"));
             assertTrue(error.getMessage().contains("AI Horde"));
             assertTrue(error.getMessage().contains("429"));
+            assertEquals("OVHcloud: HTTP 429 | AI Horde: sin workers", error.getMessage());
         }
         assertEquals(1, first.calls);
         assertEquals(1, second.calls);
