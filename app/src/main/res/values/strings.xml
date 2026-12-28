@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Off-Tales</string>
+    <string name="status_complete_fields">Completa género, tema y tono antes de generar.</string>
+    <string name="status_generating">Generando la historia y validando todas sus ramificaciones…</string>
+    <string name="status_ready">Historia lista para descargar.</string>
+    <string name="status_generation_error">No se pudo generar la historia. %1$s</string>
+    <string name="status_download_error">No se pudo descargar la historia: %1$s</string>
+    <string name="retry">Inténtalo de nuevo.</string>
+</resources>

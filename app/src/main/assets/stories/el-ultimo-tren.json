@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "story-el-ultimo-tren",
+  "title": "El último tren",
+  "summary": "Una nota inesperada te obliga a decidir si bajas del último tren nocturno.",
+  "genre": "Misterio sobrenatural",
+  "theme": "El último tren hacia el sur",
+  "tone": "Atmosférico e inquietante",
+  "startNodeId": "tren_inicio",
+  "nodes": [
+    {
+      "id": "tren_inicio",
+      "text": "Estación casi vacía, 23:47. Tomas el último tren nocturno hacia el sur, el mismo que tomas cada viernes después de visitar a tu madre. Hoy el vagón tiene una sola pasajera más: una anciana con un abrigo azul, sentada muy derecha, que te detiene con un gesto cuando pasas junto a ella.\n\nTe entrega una nota doblada cuatro veces. Dentro hay una sola línea, escrita con una letra antigua y firme: \"Baja en la sexta estación. No antes. No después.\"\n\nEl revisor pasa por el pasillo y no la mira. No la mira a ella, ni la nota, ni a ti.\n\nDecisión 1: ¿Qué haces con la nota?",
+      "choices": [
+        {
+          "id": "tren_inicio_A",
+          "label": "Guardarla y esperar a la sexta estación.",
+          "nextNodeId": "tren_rama_2_a"
+        },
+        {
+          "id": "tren_inicio_B",
+          "label": "Ignorarla.",
+          "nextNodeId": "tren_rama_2_b"
+        },
+        {
+          "id": "tren_inicio_C",
+          "label": "Preguntarle a la anciana quién es.",
+          "nextNodeId": "tren_rama_2_c"
+        }
+      ]
+    },
+    {
+      "id": "tren_rama_2_a",
+      "text": "Guardas el papel en el bolsillo y cuentas estaciones para calmarte. Primera. Segunda. Tercera. En la cuarta se detiene el tren y sube un hombre de sombrero, traje oscuro y manos largas, que no busca asiento: se queda de pie, a dos metros, mirándote sin parpadear.\n\nDecisión 2: ¿Cambias de vagón?",
+      "choices": [
+        {
+          "id": "tren_rama_2_a_a",
+          "label": "Sí, en la próxima parada.",
+          "nextNodeId": "tren_rama_2_a_1"
+        },
+        {
+          "id": "tren_rama_2_a_b",
+          "label": "No, te quedas quieto en tu sitio.",
+          "nextNodeId": "tren_rama_2_a_2"
+        }
+      ]
+    },
+    {
+      "id": "tren_rama_2_a_1",
+      "text": "En la quinta estación te levantas despacio y cruzas al vagón de atrás. El tren arranca. Por el pasillo, con paso tranquilo, el hombre de sombrero te sigue. No corre. No hace falta: el pasillo no tiene otro final que tú.\n\nDecisión 3: ¿Saltas en marcha o aguantas hasta la sexta?",
+      "choices": [
+        {
+          "id": "tren_rama_2_a_1_i",
+          "label": "Saltar en marcha en la quinta.",
+          "nextNodeId": "tren_final_1"
+        },
+        {
+          "id": "tren_rama_2_a_1_ii",
+          "label": "Aguantar hasta la sexta.",
+          "nextNodeId": "tren_final_2"
+        }
+      ]
+    },
+    {
+      "id": "tren_rama_2_a_2",
+      "text": "Te quedas inmóvil, mirando por la ventana como si no hubiera nada. El hombre se sienta frente a ti, cruza las manos sobre la mesa plegable del vagón y extiende una de ellas, abierta, en el centro. No dice nada. Pide.\n\nDecisión 3: ¿Le enseñas la nota?",
+      "choices": [
+        {
+          "id": "tren_rama_2_a_2_i",
+          "label": "Mostrarla.",
+          "nextNodeId": "tren_final_3"
+        },
+        {
+          "id": "tren_rama_2_a_2_ii",
+          "label": "Esconderla bajo el muslo.",
+          "nextNodeId": "tren_final_4"
+        }
+      ]
+    },
+    {
+      "id": "tren_rama_2_b",
+      "text": "Cierras el puño sobre el papel y lo dejas en el bolsillo, decidido a no dejar que una anciana extraña dirija tu noche. El tren acelera. Las estaciones empiezan a pasar tan rápido que sus nombres se difuminan en los rótulos, letreros que se borran antes de poder leerse. El revisor vuelve a pasar por el pasillo y esta vez tampoco te ve a ti.\n\nDecisión 2: ¿Tiras de la señal de emergencia?",
+      "choices": [
+        {
+          "id": "tren_rama_2_b_a",
+          "label": "Sí, tiras del cordón.",
+          "nextNodeId": "tren_final_5"
+        },
+        {
+          "id": "tren_rama_2_b_b",
+          "label": "No, te quedas hasta el final de la línea.",
+          "nextNodeId": "tren_rama_2_b_1"
+        }
+      ]
+    },
+    {
+      "id": "tren_rama_2_b_1",
+      "text": "Te quedas. Al fondo del vagón, donde antes no había nadie, la anciana del abrigo azul está sentada otra vez, las manos cruzadas sobre el bastón, mirándote con paciencia infinita.\n\nDecisión 3: ¿Vas a hablarle?",
+      "choices": [
+        {
+          "id": "tren_rama_2_b_1_i",
+          "label": "Sí, caminas hasta su asiento.",
+          "nextNodeId": "tren_final_6"
+        },
+        {
+          "id": "tren_rama_2_b_1_ii",
+          "label": "No, cierras los ojos hasta el final.",
+          "nextNodeId": "tren_final_7"
+        }
+      ]
+    },
+    {
+      "id": "tren_rama_2_c",
+      "text": "Te sientas frente a ella. La anciana te mira como quien reconoce a alguien que aún no ha llegado.\n\n\"Soy la última que bajó donde había que bajar\", dice.\n\nTe lo explica todo: la sexta estación se clausuró en 1974, pero el tren sigue deteniéndose allí una vez por noche, solamente para el viajero que lleva la nota. A los demás el tren les pasa de largo, y quien pasa de largo llega al final de la línea, de donde nadie ha vuelto.\n\nDecisión 2: ¿Qué decides?",
+      "choices": [
+        {
+          "id": "tren_rama_2_c_a",
+          "label": "Bajar en la próxima estación y volver a casa.",
+          "nextNodeId": "tren_final_8"
+        },
+        {
+          "id": "tren_rama_2_c_b",
+          "label": "Quedarte y acompañarla hasta el final de la línea.",
+          "nextNodeId": "tren_final_9"
+        }
+      ]
+    },
+    {
+      "id": "tren_final_1",
+      "text": "Final 1: La placa.\n\nSaltas entre dos vagones y caes al balasto rodando. El tren sigue sin reducir la velocidad. Desde la ventanilla, el hombre te observa y, por primera vez, se descubre el sombrero en señal de respeto: debajo no hay rostro. Te levantas cojo y ensangrentado y caminas por la vía hasta que la ves: la sexta estación, pequeña, brillando sola en mitad de un prado. Llegas andando, roto pero vivo. En el andén hay una placa oxidada: \"Estación clausurada en 1974. Nadie baja aquí.\" La puerta del pequeño edificio está abierta, y dentro hay una estufa encendida y dos tazas humeantes.",
+      "choices": []
+    },
+    {
+      "id": "tren_final_2",
+      "text": "Final 2: El que espera.\n\nAguantas. El hombre se detiene a tres pasos, como esperando algo, y de pronto todo el vagón cruje: la sexta estación llega. El hombre se aparta para dejarte pasar, y bajas. En el andén, bajo un único farol, espera la anciana del abrigo azul. \"Tardaste\", dice, sin reproche. Te lleva por un sendero de baldosas rotas junto a las vías, hasta una casa con una ventana encendida. Dentro hay una mesa, una silla y alguien sentado en ella, esperándote desde hace mucho tiempo: tú. Con el abrigo que llevas puesto, con tu misma edad. Levanta la vista y dice: \"Pensé que no ibas a volver.\"",
+      "choices": []
+    },
+    {
+      "id": "tren_final_3",
+      "text": "Final 3: El recibo pagado.\n\nLe entregas la nota. La lee con una lentitud minuciosa, te la devuelve y se levanta. En la quinta estación se baja sin mirar atrás. Comprendes tarde lo que era: un cobrador de deudas ajenas, y la nota era tu recibo, ya pagado por otra persona. La sexta estación llega puntual. En el andén no hay nadie, solo tu propio abrigo, doblado con cuidado sobre un banco, esperándote.",
+      "choices": []
+    },
+    {
+      "id": "tren_final_4",
+      "text": "Final 4: La nota cambiada.\n\nEscondes la mano bajo el muslo. El hombre sonríe, y sus dientes tienen el reflejo metálico de los engranajes de un reloj. El tren entra en un túnel que no acaba. Las ventanas se vuelven espejos y en ellos el vagón está vacío, menos por ti. Cuando al fin salen del túnel, la anciana ya no está en su asiento, y la nota, en tu puño cerrado, dice ahora otra cosa: \"Baja en la sexta. Si aún existe.\"",
+      "choices": []
+    },
+    {
+      "id": "tren_final_5",
+      "text": "Final 5: El reflejo.\n\nTiras del cordón con todas tus fuerzas. El frenazo llega como un grito de metal, pero el tren no se detiene: pierde velocidad y vuelve a acelerar, dos veces, tres, como un animal que prueba una correa. El revisor aparece de pronto a tu lado y dice, con tu propia voz: \"La señal está estropeada. Siéntese, por favor.\" Entonces miras el cristal de la ventanilla. En él, tu reflejo está tirando del cordón. En el mismo momento en que tú lo tiraste. No pudiste hacer otra cosa: uno de los dos siempre tira primero.",
+      "choices": []
+    },
+    {
+      "id": "tren_final_6",
+      "text": "Final 6: El punto de luz.\n\n\"Está bien\", dice ella cuando te sientas a su lado. \"Ahora recuerda.\" Te lo cuenta sin prisa: este tren recoge a los que se duermen en las estaciones equivocadas; la nota era tu última oportunidad de bajarte a tiempo; ella lleva cincuenta años intentando bajar y no puede, porque nadie puede desde que la sexta estación se clausuró con ella dentro. El tren entra al final de la línea sin reducir la velocidad. No hay andén: solo todas las vías del país convergiendo en un único punto de luz, que crece hasta tragarse la ventanilla.",
+      "choices": []
+    },
+    {
+      "id": "tren_final_7",
+      "text": "Final 7: El bucle.\n\nCierras los ojos y duermes. Sueñas la estación vacía, la anciana, la nota doblada cuatro veces. Despiertas en tu asiento de siempre, a las 23:47, y el tren aún no ha llegado a tu andén. A lo lejos, la anciana cruza la estación con su abrigo azul y no te mira. Pero en tu bolsillo, cuando metes la mano, ya está la nota. Y ya está doblada.",
+      "choices": []
+    },
+    {
+      "id": "tren_final_8",
+      "text": "Final 8: La que espera.\n\nBajas en la próxima estación, con la nota en el bolsillo y un nudo en la garganta. El andén está iluminado: hay gente, un café abierto, vida ordinaria. Tomas el tren de vuelta a casa y, desde la ventanilla, ves la sexta estación pasar en la distancia. El tren nocturno se detiene allí unos segundos, como ella dijo, y baja del vagón una silueta con abrigo azul, que se queda esperando en el andén. Tú no llevaste la nota. Ella la lleva. Otra vez.",
+      "choices": []
+    },
+    {
+      "id": "tren_final_9",
+      "text": "Final 9: La compañía.\n\nTe quedas. La anciana suspira con alivio: \"Hacía mucho que nadie me acompañaba.\" El tren deja atrás la sexta estación sin detenerse, porque la nota no la llevas tú; la lleva ella, y ella ya no quiere bajar. Al final de la línea hay un andén pequeño, limpio, con un sol tibio de tarde. El revisor anuncia la última parada con una voz que por primera vez suena humana, y abre la puerta del vagón de par en par. Bajan los dos, y el tren se queda quieto por fin.",
+      "choices": []
+    }
+  ]
+}
