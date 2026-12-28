@@ -52,7 +52,8 @@ public class AnonymousStoryGeneratorTest {
         assertNull(post.header("authorization"));
         JSONObject body = new JSONObject(post.body());
         assertEquals("Olala-v1.0-mini-7A1B", body.getString("model"));
-        assertEquals(1024, body.getInt("max_tokens"));
+        assertEquals(2048, body.getInt("max_tokens"));
+        assertEquals("none", body.getString("reasoning_effort"));
         assertFalse(body.has("models"));
         assertTrue(body.getJSONArray("messages").toString().contains("6 a 8"));
     }
@@ -65,6 +66,7 @@ public class AnonymousStoryGeneratorTest {
                 .put(hordeModel("test/Small", 512, 5))
                 .put(hordeModel("test/Story", 4096, 2))
                 .put(hordeModel("test/Other", 4096, 1))
+                .put(hordeModel("test/NoReasoning", 4096, 5).put("supported_parameters", new JSONArray()))
                 .put(hordeModel("test:variant", 4096, 5)))
                 .toString());
         server.enqueue(200, chatResponse(StoryJson.toJson(sample)));
@@ -79,11 +81,13 @@ public class AnonymousStoryGeneratorTest {
         assertNull(post.header("authorization"));
         assertEquals("Off-Tales", post.header("x-title"));
         JSONObject body = new JSONObject(post.body());
+        assertEquals("none", body.getString("reasoning_effort"));
         assertFalse(body.has("model"));
         JSONArray models = body.getJSONArray("models");
         assertEquals(2, models.length());
         assertTrue(models.toString().contains("test/Story"));
         assertFalse(models.toString().contains("test/Small"));
+        assertFalse(models.toString().contains("test/NoReasoning"));
         assertFalse(models.toString().contains("test:variant"));
     }
 
@@ -165,7 +169,8 @@ public class AnonymousStoryGeneratorTest {
                 .put("id", id)
                 .put("context_length", 16384)
                 .put("top_provider", new JSONObject().put("max_completion_tokens", maxTokens))
-                .put("x_horde", new JSONObject().put("workers", workers));
+                .put("x_horde", new JSONObject().put("workers", workers))
+                .put("supported_parameters", new JSONArray().put("reasoning_effort"));
     }
 
     private static String chatResponse(String content) throws Exception {

@@ -28,7 +28,7 @@ La generación intenta los proveedores en este orden: **OVHcloud → AI Horde �
 - **OVHcloud AI Endpoints** consulta el catálogo público `/v1/models` y selecciona únicamente modelos gratuitos con capacidad suficiente. Su acceso anónimo tiene un límite documentado de 2 solicitudes por minuto, por IP y modelo.
 - **AI Horde** consulta `/v1/models`, elige hasta cinco modelos con workers en línea y envía las solicitudes sin header `Authorization`, que utiliza su acceso anónimo. Añade `X-Title: Off-Tales` para atribuir el tráfico. Las solicitudes anónimas tienen prioridad menor y pueden esperar en cola.
 - **Mistral** se conserva como opción para quienes ya tienen una clave; no es necesario para usar los proveedores anónimos.
-- Las solicitudes piden historias compactas de 6 a 8 nodos con textos breves. Si un proveedor marca la respuesta como truncada (`finish_reason: length`), se descarta y se prueba el siguiente proveedor; el error no muestra el JSON completo.
+- Las solicitudes piden historias compactas de 6 a 8 nodos con textos breves, desactivan el razonamiento (`reasoning_effort: none`) y permiten 2048 tokens. Si un proveedor marca la respuesta como truncada (`finish_reason: length`), se descarta y se prueba el siguiente proveedor; el error no muestra el JSON completo.
 
 Fuentes oficiales:
 

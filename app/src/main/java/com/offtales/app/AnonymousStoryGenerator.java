@@ -25,7 +25,7 @@ public final class AnonymousStoryGenerator implements StoryGenerator {
 
     private static final String OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1";
     private static final String HORDE_BASE_URL = "https://oai.aihorde.net/v1";
-    private static final int MAX_TOKENS = 1024;
+    private static final int MAX_TOKENS = 2048;
     private static final int MIN_CONTEXT = 8192;
 
     private final Provider provider;
@@ -65,6 +65,7 @@ public final class AnonymousStoryGenerator implements StoryGenerator {
             }
             request.put("temperature", 0.9);
             request.put("max_tokens", MAX_TOKENS);
+            request.put("reasoning_effort", "none");
 
             JSONArray messages = new JSONArray();
             messages.put(new JSONObject()
@@ -81,10 +82,13 @@ public final class AnonymousStoryGenerator implements StoryGenerator {
             }
             JSONObject root = new JSONObject(response.body);
             JSONObject choice = root.getJSONArray("choices").getJSONObject(0);
+            String content = choice.getJSONObject("message").getString("content");
             if ("length".equals(choice.optString("finish_reason"))) {
                 throw new IOException(getProviderName() + " cortó la historia por el límite de tokens");
             }
-            String content = choice.getJSONObject("message").getString("content");
+            if (content.trim().isEmpty()) {
+                throw new IOException(getProviderName() + " devolvió una respuesta vacía");
+            }
             return StoryPrompt.parse(content);
         } catch (JSONException error) {
             throw new IOException(getProviderName() + " devolvió una respuesta con formato inválido", error);
@@ -142,7 +146,8 @@ public final class AnonymousStoryGenerator implements StoryGenerator {
         return topProvider != null
                 && topProvider.optInt("max_completion_tokens") >= MAX_TOKENS
                 && horde != null
-                && horde.optInt("workers") > 0;
+                && horde.optInt("workers") > 0
+                && supportsReasoningControl(model);
     }
 
     private static boolean isFree(JSONObject model) {
@@ -195,6 +200,19 @@ public final class AnonymousStoryGenerator implements StoryGenerator {
             score += 50;
         }
         return score;
+    }
+
+    private static boolean supportsReasoningControl(JSONObject model) {
+        JSONArray parameters = model.optJSONArray("supported_parameters");
+        if (parameters == null) {
+            return false;
+        }
+        for (int i = 0; i < parameters.length(); i++) {
+            if ("reasoning_effort".equals(parameters.optString(i))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static int hordeWorkers(JSONObject model) {
